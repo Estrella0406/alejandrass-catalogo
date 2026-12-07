@@ -1,0 +1,68 @@
+---
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Cambiar entre modo oscuro y modo claro"
+  aria-pressed="false"
+  title="Cambiar tema"
+  class="fixed bottom-5 right-5 z-40 w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#161116]/95 light:bg-white text-[#FF2E7E] border border-[#FF2E7E]/50 light:border-[#EBD9E2] shadow-[0_8px_24px_rgba(0,0,0,0.45)] light:shadow-[0_8px_24px_rgba(255,46,126,0.2)] flex items-center justify-center hover:scale-105 hover:border-[#FF2E7E] active:scale-95 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2E7E]"
+>
+  <!-- Sol (visible en modo oscuro para cambiar a claro) -->
+  <svg
+    class="w-5 h-5 light:hidden"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4" />
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+    />
+  </svg>
+
+  <!-- Luna (visible en modo claro para volver a oscuro) -->
+  <svg
+    class="w-5 h-5 hidden light:block"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    aria-hidden="true"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+    />
+  </svg>
+</button>
+
+<script>
+  const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+
+  const syncAria = () => {
+    const isLight = document.documentElement.classList.contains('light');
+    themeBtn?.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+    themeBtn?.setAttribute(
+      'aria-label',
+      isLight ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'
+    );
+  };
+
+  syncAria();
+
+  themeBtn?.addEventListener('click', () => {
+    const isLight = document.documentElement.classList.toggle('light');
+    try {
+      window.localStorage.setItem('alejandrass-theme', isLight ? 'light' : 'dark');
+    } catch {}
+    syncAria();
+  });
+</script>
+

@@ -1,0 +1,44 @@
+---
+import StoreSocialAndInfo from './StoreSocialAndInfo.astro';
+import { BRAND } from '../config/brand.js';
+
+const mobileCrosses = Array.from({ length: 5 });
+const desktopCrosses = Array.from({ length: 15 });
+---
+
+<!-- Bloque Footer full-width con fondo propio contrastado en modo oscuro y modo claro -->
+<footer class="w-full mt-14 overflow-x-clip bg-[#090407] light:bg-[#F4DFEA] border-t border-white/10 light:border-[#E5C5D6] transition-colors duration-300">
+  <div class="w-full max-w-lg md:max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 pt-10 md:pt-12 pb-12 flex flex-col gap-10">
+    <!-- Redes & Contacto + Acordeón de Información -->
+    <StoreSocialAndInfo />
+
+    <!-- Separador decorativo con cruces (estilo costura gótica) + handle -->
+    <div class="w-full pt-2 flex flex-col items-center gap-3.5 text-center">
+      <!-- Móvil: 5 cruces limpias -->
+      <div class="flex md:hidden w-full items-center text-white/45 light:text-[#8F5B74]/75 text-xs select-none" aria-hidden="true">
+        <span class="flex-1 h-px bg-white/15 light:bg-[#8F5B74]/30" />
+        {mobileCrosses.map(() => (
+          <>
+            <span class="px-2">×</span>
+            <span class="flex-1 h-px bg-white/15 light:bg-[#8F5B74]/30" />
+          </>
+        ))}
+      </div>
+
+      <!-- Escritorio: fila completa de cruces uniformes como en la referencia -->
+      <div class="hidden md:flex w-full items-center text-white/45 light:text-[#8F5B74]/75 text-xs select-none" aria-hidden="true">
+        <span class="flex-1 h-px bg-white/15 light:bg-[#8F5B74]/30" />
+        {desktopCrosses.map(() => (
+          <>
+            <span class="px-2">×</span>
+            <span class="flex-1 h-px bg-white/15 light:bg-[#8F5B74]/30" />
+          </>
+        ))}
+      </div>
+
+      <p class="text-xs text-[#A1A1AA] light:text-[#6B4659] tracking-wide">
+        {BRAND.handle}
+      </p>
+    </div>
+  </div>
+</footer>

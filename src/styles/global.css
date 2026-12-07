@@ -1,0 +1,208 @@
+@import "tailwindcss";
+@custom-variant light (&:where(.light, .light *));
+
+@theme {
+  --font-display: "Anton", Impact, ui-sans-serif, sans-serif;
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-obsidian: #12080D;
+  --color-burgundy: #2A0D18;
+  --color-surface: #161116;
+  --color-edge: #2C2128;
+  --color-fuchsia-neon: #FF2E7E;
+  --color-wa-green: #25D366;
+  --color-silver: #A1A1AA;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #13080E;
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #13080E;
+    background-image:
+      radial-gradient(
+        ellipse 110% 520px at 50% -60px,
+        rgba(74, 18, 41, 0.72) 0%,
+        rgba(42, 12, 24, 0.42) 48%,
+        rgba(19, 8, 14, 0) 100%
+      ),
+      url('/images/lace-dark.png'),
+      linear-gradient(180deg, #1A0B12 0%, #13080E 45%, #11070C 100%);
+    background-size: 100% 100%, 420px auto, 100% 100%;
+    background-repeat: no-repeat, repeat, no-repeat;
+    background-attachment: fixed, scroll, fixed;
+    color: #FFFFFF;
+    overflow-x: clip;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Modo Claro Y2K Coquette con el mismo patrón de encaje en tono malva suave */
+  html.light {
+    background-color: #FBF0F5;
+    color: #1A0B12;
+  }
+
+  html.light body {
+    background-color: #FBF0F5;
+    background-image:
+      radial-gradient(
+        ellipse 110% 520px at 50% -60px,
+        rgba(255, 46, 126, 0.14) 0%,
+        rgba(236, 152, 188, 0.18) 45%,
+        rgba(251, 240, 245, 0) 100%
+      ),
+      url('/images/lace-light.png'),
+      linear-gradient(180deg, #FDF2F7 0%, #F9E8F0 55%, #F5DFEA 100%);
+    background-size: 100% 100%, 420px auto, 100% 100%;
+    background-repeat: no-repeat, repeat, no-repeat;
+    background-attachment: fixed, scroll, fixed;
+    color: #1A0B12;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Fondo con textura de encaje para el menú lateral móvil */
+.lace-drawer {
+  background-color: rgba(19, 8, 14, 0.96);
+  background-image: url('/images/lace-dark.png');
+  background-size: 320px auto;
+  background-repeat: repeat;
+}
+
+html.light .lace-drawer {
+  background-color: rgba(253, 242, 247, 0.97);
+  background-image: url('/images/lace-light.png');
+  background-size: 320px auto;
+  background-repeat: repeat;
+}
+
+/* Marco en arco semicircular superior y base recta */
+.arch-frame {
+  border-radius: 9999px 9999px 0 0;
+}
+
+/* Animación suave para modales bottom-sheet */
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Acordeón suave de Información */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-item[data-open="true"] .accordion-content {
+  grid-template-rows: 1fr;
+}
+
+.accordion-content > div {
+  overflow: hidden;
+}
+
+/* --- Animaciones sutiles Dark Gothic / Y2K --- */
+@keyframes heroLogoIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes skullPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(255, 46, 126, 0.25));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(255, 46, 126, 0.55));
+  }
+}
+
+.aleja-logo-anim {
+  animation: heroLogoIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.aleja-skull-glow {
+  animation: skullPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes cartPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.24); box-shadow: 0 0 22px rgba(255, 46, 126, 0.65); }
+  100% { transform: scale(1); }
+}
+
+.cart-pop {
+  animation: cartPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Aparición bidireccional suave al hacer scroll */
+.reveal {
+  opacity: 0;
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+.reveal-up { transform: translateY(28px); }
+.reveal-left { transform: translateX(-30px); }
+.reveal-right { transform: translateX(30px); }
+.reveal-scale { transform: scale(0.96); }
+
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aleja-logo-anim,
+  .aleja-skull-glow,
+  .cart-pop {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

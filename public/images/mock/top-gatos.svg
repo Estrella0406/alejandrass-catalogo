@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#1C1A22" />
+      <stop offset="100%" stop-color="#0D0D11" />
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#g)" />
+  <circle cx="300" cy="310" r="145" stroke="#F472B6" stroke-opacity="0.22" stroke-width="1.5" />
+  <circle cx="300" cy="310" r="110" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="6 8" />
+  <path d="M300 225 L312 290 L375 310 L312 330 L300 395 L288 330 L225 310 L288 290 Z" fill="#F472B6" fill-opacity="0.24" stroke="#F472B6" stroke-width="1.5" />
+  <text x="300" y="510" text-anchor="middle" fill="#F472B6" font-family="sans-serif" font-size="18" letter-spacing="5" font-weight="600">ROPA · VINTAGE</text>
+  <text x="300" y="555" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="30" font-style="italic">Top Vintage de Gatos</text>
+  <text x="300" y="605" text-anchor="middle" fill="#A1A1AA" font-family="sans-serif" font-size="15" letter-spacing="2">ALEJANDRA&apos;S FASHION STORE</text>
+</svg>

@@ -1,0 +1,165 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import BrandLogo from '../components/BrandLogo.astro';
+import StoreFooter from '../components/StoreFooter.astro';
+import { BRAND } from '../config/brand.js';
+import { getCategorias, getProductos } from '../lib/sanity.js';
+import { formatPrecio } from '../lib/whatsapp.js';
+
+const productos = await getProductos();
+const categorias = await getCategorias();
+
+const totalArticulos = productos.length;
+const nuevos = productos.filter((p) => p.nuevo && !p.agotado);
+const vitrinaNuevos = nuevos.length > 0 ? nuevos : productos.slice(0, 6);
+const previewThumbs = productos.slice(0, 3);
+---
+
+<Layout>
+  <Navbar />
+
+  <!-- 1. Portada horizontal con exactamente la misma altura que la cabecera del catálogo -->
+  <section
+    aria-label="Portada ALEJANDRA'S FASHION STORE"
+    class="relative w-full min-h-[296px] md:min-h-[344px] flex items-center justify-center overflow-hidden border-b border-white/10"
+    style="background-image: url('/images/editado.jpg'); background-size: cover; background-position: center;"
+  >
+    {/* Efecto translúcido */}
+    <div
+      class="absolute inset-0 bg-gradient-to-b from-[#1A0B12]/65 via-[#13080E]/50 to-[#13080E]/88 pointer-events-none"
+      aria-hidden="true"
+    />
+    
+
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 pt-8 md:pt-11 pb-6 md:pb-8 flex flex-col items-center text-center">
+      <BrandLogo compact alwaysWhite />
+
+      <p class="mt-3.5 text-sm md:text-base text-white font-normal drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]">
+        {BRAND.subtitle}
+      </p>
+      <p class="mt-1 text-xs md:text-sm text-neutral-200/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]">
+        {BRAND.location} · {BRAND.schedule}
+      </p>
+    </div>
+  </section>
+
+  <main class="w-full max-w-lg md:max-w-[1440px] mx-auto px-4 md:px-8 lg:px-12 pt-8 md:pt-11 pb-10 flex-1 flex flex-col gap-9 md:gap-12">
+
+    <!-- 2. Banner CTA principal: VER CATÁLOGO -->
+    <a
+      href="/catalogo"
+      class="reveal reveal-up group relative w-full md:max-w-2xl md:mx-auto flex items-center justify-between gap-3.5 p-4 md:p-5 rounded-2xl bg-black/40 light:bg-white border border-white/12 light:border-[#EBD9E2] hover:border-[#FF2E7E]/70 transition-all duration-200 shadow-[0_12px_36px_rgba(0,0,0,0.45)] light:shadow-[0_10px_30px_rgba(255,46,126,0.1)]"
+    >
+      <!-- Miniaturas en abanico de productos -->
+      <div class="relative w-[78px] h-[64px] shrink-0 flex items-center justify-center">
+        {previewThumbs[0] && (
+          <img
+            src={previewThumbs[0].imagenUrl}
+            alt=""
+            class="absolute left-0 bottom-0 w-10 h-14 object-cover arch-frame border border-white/30 light:border-[#EBD9E2] -rotate-6 bg-[#1C1C22]"
+          />
+        )}
+        {previewThumbs[2] && (
+          <img
+            src={previewThumbs[2].imagenUrl}
+            alt=""
+            class="absolute right-0 bottom-0 w-10 h-14 object-cover arch-frame border border-white/30 light:border-[#EBD9E2] rotate-6 bg-[#1C1C22]"
+          />
+        )}
+        {previewThumbs[1] && (
+          <img
+            src={previewThumbs[1].imagenUrl}
+            alt=""
+            class="relative z-10 w-11 h-[60px] object-cover arch-frame border border-white/60 light:border-white shadow-md bg-[#1C1C22]"
+          />
+        )}
+      </div>
+
+      <!-- Texto CTA -->
+      <div class="flex-1 min-w-0">
+        <p class="font-display text-xl sm:text-2xl tracking-[0.05em] text-white light:text-[#1A0B12] leading-none">
+          VER CATÁLOGO
+        </p>
+        <p class="text-xs sm:text-[13px] text-[#A1A1AA] light:text-[#6B5862] mt-1.5 leading-snug">
+          {totalArticulos} {totalArticulos === 1 ? 'artículo' : 'artículos'} · pide por WhatsApp
+        </p>
+      </div>
+
+      <!-- Botón circular rosa fucsia -->
+      <span class="w-11 h-11 rounded-full bg-[#FF2E7E] text-white shrink-0 flex items-center justify-center shadow-[0_0_20px_rgba(255,46,126,0.4)] group-hover:scale-105 transition-transform">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+        </svg>
+      </span>
+    </a>
+
+    <!-- 3. Carrusel horizontal LO NUEVO -->
+    <section id="lo-nuevo" aria-label="Lo nuevo" class="w-full scroll-mt-20 pt-7 border-t border-white/12 light:border-[#8C3D63]/25 reveal reveal-up">
+      <div class="flex items-center gap-4 mb-5">
+        <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
+        <h2 class="font-display text-xs tracking-[0.26em] text-white/90 light:text-[#1A0B12]/80 uppercase">
+          LO NUEVO
+        </h2>
+        <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
+      </div>
+
+      <div class="flex gap-3.5 md:gap-5 overflow-x-auto no-scrollbar snap-x -mx-4 px-4 md:mx-0 md:px-0 md:justify-center pb-1">
+        {vitrinaNuevos.map((item) => (
+          <a
+            href={`/catalogo?producto=${encodeURIComponent(item._id)}`}
+            class="group snap-start shrink-0 w-[148px] sm:w-[168px] md:w-[195px] flex flex-col"
+          >
+            <div class="relative aspect-[3/4] w-full arch-frame overflow-hidden bg-[#141418] light:bg-white border-2 border-white/35 light:border-[#8C3D63]/75 group-hover:border-[#FF2E7E]/80 transition-colors">
+              <img
+                src={item.imagenUrl}
+                alt={item.nombre}
+                width="320"
+                height="426"
+                loading="lazy"
+                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              />
+              {item.etiquetaTalla && (
+                <span class="absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full bg-[#0A0A0C]/92 border-2 border-white/90 text-white text-[10px] font-bold flex items-center justify-center shadow-md -rotate-12">
+                  {item.etiquetaTalla}
+                </span>
+              )}
+            </div>
+
+            <h3 class="mt-2.5 font-serif text-[16px] text-white light:text-[#1A0B12] leading-tight truncate group-hover:text-[#FF2E7E] transition-colors">
+              {item.nombre}
+            </h3>
+            <p class="font-serif text-[15px] text-neutral-300 light:text-[#6B5862] leading-tight mt-0.5">
+              {formatPrecio(item.precio)}
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 4. Grid de COLECCIONES -->
+    <section id="colecciones" aria-label="Colecciones" class="w-full scroll-mt-20 pt-7 border-t border-white/12 light:border-[#8C3D63]/25 reveal reveal-up">
+      <div class="flex items-center gap-4 mb-5">
+        <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
+        <h2 class="font-display text-xs tracking-[0.26em] text-white/90 light:text-[#1A0B12]/80 uppercase">
+          COLECCIONES
+        </h2>
+        <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2.5">
+        {categorias.map((cat) => (
+          <a
+            href={`/catalogo?categoria=${encodeURIComponent(cat)}`}
+            class="px-4 py-2 rounded-full bg-black/35 light:bg-white border border-white/12 light:border-[#EBD9E2] text-xs sm:text-[13px] text-neutral-200 light:text-[#1A0B12] hover:border-[#FF2E7E] hover:text-white light:hover:text-[#FF2E7E] active:scale-95 transition-all"
+          >
+            {cat}
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <!-- 5, 6 y 7. Bloque Footer full-width (Redes + Información + Cruces) -->
+  <StoreFooter />
+</Layout>

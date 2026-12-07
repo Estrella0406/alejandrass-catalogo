@@ -1,0 +1,112 @@
+---
+interface Props {
+  compact?: boolean;
+  alwaysWhite?: boolean;
+}
+
+const { compact = false, alwaysWhite = true } = Astro.props;
+---
+
+<div class:list={['aleja-logo-anim w-full flex flex-col items-center select-none', compact ? 'gap-1 md:gap-2' : 'gap-1.5 md:gap-2']}>
+  <!-- Línea decorativa superior con cruces -->
+  <div
+    class:list={[
+      'w-full max-w-[310px] sm:max-w-[380px] md:max-w-[520px] lg:max-w-[580px] flex items-center justify-between text-[11px] md:text-xs',
+      alwaysWhite ? 'text-white/80' : 'text-white/75 light:text-[#1A0B12]/60',
+    ]}
+    aria-hidden="true"
+  >
+    <span class:list={['flex-1 h-px', alwaysWhite ? 'bg-white/50' : 'bg-white/45 light:bg-[#1A0B12]/30']} />
+    <span class="px-2 md:px-3">×</span>
+    <span class:list={['flex-1 h-px', alwaysWhite ? 'bg-white/50' : 'bg-white/45 light:bg-[#1A0B12]/30']} />
+    <span class="px-2 md:px-3">×</span>
+    <span class:list={['flex-1 h-px', alwaysWhite ? 'bg-white/50' : 'bg-white/45 light:bg-[#1A0B12]/30']} />
+    <span class="px-2 md:px-3">×</span>
+    <span class:list={['flex-1 h-px', alwaysWhite ? 'bg-white/50' : 'bg-white/45 light:bg-[#1A0B12]/30']} />
+    <span class="px-2 md:px-3">×</span>
+    <span class:list={['flex-1 h-px', alwaysWhite ? 'bg-white/50' : 'bg-white/45 light:bg-[#1A0B12]/30']} />
+    <span class="px-2 md:px-3">×</span>
+    <span class:list={['flex-1 h-px', alwaysWhite ? 'bg-white/50' : 'bg-white/45 light:bg-[#1A0B12]/30']} />
+  </div>
+
+  <!-- Logotipo ALEJ[Calavera]NDRA'S (siempre blanco sobre portada de encaje oscura) -->
+  <a
+    href="/"
+    aria-label="ALEJANDRA'S FASHION STORE"
+    class:list={[
+      'inline-flex items-center justify-center font-display tracking-[0.04em] leading-none pt-1 focus:outline-none drop-shadow-[0_2px_14px_rgba(0,0,0,0.65)]',
+      alwaysWhite ? 'text-white' : 'text-white light:text-[#1A0B12]',
+    ]}
+  >
+    <span
+      class:list={[
+        compact
+          ? 'text-[2.45rem] sm:text-[3.1rem] md:text-[4.2rem] lg:text-[4.75rem]'
+          : 'text-[2.7rem] sm:text-[3.4rem] md:text-[4.5rem] lg:text-[5.1rem]',
+      ]}
+    >
+      ALEJ
+    </span>
+    <svg
+      class:list={[
+        'aleja-skull-glow inline-block mx-[2px] md:mx-1 -mt-0.5 shrink-0',
+        compact
+          ? 'w-9 h-9 sm:w-11 sm:h-11 md:w-15 md:h-15 lg:w-17 lg:h-17'
+          : 'w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 lg:w-18 lg:h-18',
+      ]}
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="32" cy="27" r="20" class={alwaysWhite ? 'fill-white' : 'fill-white light:fill-[#1A0B12]'} />
+      <rect x="20" y="39" width="24" height="12" rx="4" class={alwaysWhite ? 'fill-white' : 'fill-white light:fill-[#1A0B12]'} />
+      <rect x="25.5" y="44" width="2.6" height="7.5" fill="#13080E" />
+      <rect x="30.7" y="44" width="2.6" height="7.5" fill="#13080E" />
+      <rect x="35.9" y="44" width="2.6" height="7.5" fill="#13080E" />
+      <path
+        d="M23.5 23.2c-1.5-2.6-5.2-2.2-6.1.6-.8 2.4.7 5 6.1 8.4 5.4-3.4 6.9-6 6.1-8.4-.9-2.8-4.6-3.2-6.1-.6Z"
+        fill="#FF2E7E"
+      />
+      <path
+        d="M40.5 23.2c-1.5-2.6-5.2-2.2-6.1.6-.8 2.4.7 5 6.1 8.4 5.4-3.4 6.9-6 6.1-8.4-.9-2.8-4.6-3.2-6.1-.6Z"
+        fill="#FF2E7E"
+      />
+      <path d="M32 33.5 29.3 38h5.4L32 33.5Z" fill="#13080E" />
+    </svg>
+    <span
+      class:list={[
+        compact
+          ? 'text-[2.45rem] sm:text-[3.1rem] md:text-[4.2rem] lg:text-[4.75rem]'
+          : 'text-[2.7rem] sm:text-[3.4rem] md:text-[4.5rem] lg:text-[5.1rem]',
+      ]}
+    >
+      NDRA'S
+    </span>
+  </a>
+
+  <!-- Subtítulo FASHION STORE -->
+  <p class="font-display text-[11px] sm:text-xs md:text-sm tracking-[0.42em] text-[#FF2E7E] pl-[0.42em] -mt-0.5 drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)]">
+    FASHION STORE
+  </p>
+
+  <!-- Línea decorativa inferior con cruces -->
+  <div
+    class:list={[
+      'w-full max-w-[310px] sm:max-w-[380px] md:max-w-[520px] lg:max-w-[580px] flex items-center justify-between text-[11px] md:text-xs mt-0.5',
+      alwaysWhite ? 'text-white/80' : 'text-white/75 light:text-[#1A0B12]/60',
+    ]}
+    aria-hidden="true"
+  >
+    <span class:list={['flex-1 h-px', alwaysWhite ? 'bg-white/50' : 'bg-white/45 light:bg-[#1A0B12]/30']} />
+    <span class="px-2 md:px-3">×</span>
+    <span class:list={['flex-1 h-px', alwaysWhite ? 'bg-white/50' : 'bg-white/45 light:bg-[#1A0B12]/30']} />
+    <span class="px-2 md:px-3">×</span>
+    <span class:list={['flex-1 h-px', alwaysWhite ? 'bg-white/50' : 'bg-white/45 light:bg-[#1A0B12]/30']} />
+    <span class="px-2 md:px-3">×</span>
+    <span class:list={['flex-1 h-px', alwaysWhite ? 'bg-white/50' : 'bg-white/45 light:bg-[#1A0B12]/30']} />
+    <span class="px-2 md:px-3">×</span>
+    <span class:list={['flex-1 h-px', alwaysWhite ? 'bg-white/50' : 'bg-white/45 light:bg-[#1A0B12]/30']} />
+    <span class="px-2 md:px-3">×</span>
+    <span class:list={['flex-1 h-px', alwaysWhite ? 'bg-white/50' : 'bg-white/45 light:bg-[#1A0B12]/30']} />
+  </div>
+</div>

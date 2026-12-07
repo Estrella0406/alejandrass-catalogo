@@ -1,0 +1,30 @@
+{
+  "name": "alejandrass-fashion-store",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Catálogo web y tienda online por WhatsApp para ALEJANDRA'S FASHION STORE (@alejandrass.store) con Astro, Tailwind CSS y Sanity CMS",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "sanity:dev": "sanity dev",
+    "sanity:deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.2.4",
+    "@sanity/astro": "^3.2.5",
+    "@sanity/client": "^7.28.0",
+    "@sanity/image-url": "^1.1.0",
+    "@tailwindcss/vite": "^4.1.4",
+    "astro": "^5.7.10",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-is": "^18.3.1",
+    "sanity": "^3.99.0",
+    "styled-components": "^6.1.19",
+    "tailwindcss": "^4.1.4"
+  }
+}
+
