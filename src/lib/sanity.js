@@ -58,9 +58,9 @@ const CATEGORIAS_QUERY = `*[_type == "categoria" && defined(nombre)] | order(coa
 
 const RESENAS_QUERY = `*[_type == "resena" && coalesce(aprobada, true) == true && defined(titulo) && defined(comentario)] | order(coalesce(fecha, _createdAt) desc) {
   _id,
-  autor,
   titulo,
   comentario,
+  "calificacion": coalesce(calificacion, 5),
   imagen{
     asset,
     hotspot,
@@ -175,15 +175,12 @@ export async function getResenas() {
 
     return docs.map((item) => ({
       _id: item._id,
-      autor:
-        typeof item.autor === 'string' && item.autor.trim()
-          ? item.autor.trim()
-          : 'Anónimo',
       titulo: typeof item.titulo === 'string' ? item.titulo.trim() : '',
       comentario: typeof item.comentario === 'string' ? item.comentario.trim() : '',
+      calificacion: Math.min(5, Math.max(1, Math.round(Number(item.calificacion) || 5))),
       imagenUrl:
         item.imagen && item.imagen.asset
-          ? urlFor(item.imagen)?.auto('format').width(720).url() || ''
+          ? urlFor(item.imagen)?.auto('format').width(640).url() || ''
           : '',
       fecha: typeof item.fecha === 'string' ? item.fecha : '',
     }));

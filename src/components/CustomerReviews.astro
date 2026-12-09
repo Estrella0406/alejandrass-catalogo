@@ -1,9 +1,9 @@
 ---
 interface ResenaItem {
   _id: string;
-  autor: string;
   titulo: string;
   comentario: string;
+  calificacion?: number;
   imagenUrl?: string;
   fecha?: string;
 }
@@ -13,17 +13,7 @@ interface Props {
 }
 
 const { resenas = [] } = Astro.props;
-
-const formatFecha = (iso?: string) => {
-  if (!iso) return '';
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return '';
-  return new Intl.DateTimeFormat('es-VE', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  }).format(date);
-};
+const HEART_SLOTS = [1, 2, 3, 4, 5];
 ---
 
 <section
@@ -40,8 +30,81 @@ const formatFecha = (iso?: string) => {
     <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
   </div>
 
-  <!-- Controles: botón minimalista + flechas discretas para escritorio -->
-  <div class="flex items-center justify-center sm:justify-between gap-3 mb-6">
+  <!-- Estado vacío sutil cuando aún no hay reseñas -->
+  <p
+    data-reviews-empty
+    class:list={[
+      'text-center font-serif italic text-base sm:text-lg text-[#B8AEB3] light:text-[#6B5862] py-4',
+      resenas.length > 0 && 'hidden',
+    ]}
+  >
+    Aún no hay reseñas publicadas. Sé la primera persona en contar cómo llegó tu pedido.
+  </p>
+
+  <!-- Carrusel horizontal deslizable con proporciones compactas (2 tarjetas visibles en móvil) -->
+  <div class="relative">
+    <div
+      data-reviews-grid
+      class:list={[
+        'flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-3.5 sm:gap-4 pb-3 no-scrollbar -mx-4 px-4 md:mx-0 md:px-0',
+        resenas.length === 0 && 'hidden',
+      ]}
+    >
+      {resenas.map((item) => {
+        const rating = Math.min(5, Math.max(1, Math.round(Number(item.calificacion) || 5)));
+        return (
+          <article class="shrink-0 w-[176px] sm:w-[215px] md:w-[235px] snap-start rounded-2xl bg-[#160B11]/85 light:bg-white/95 border border-white/10 light:border-[#8C3D63]/22 overflow-hidden flex flex-col transition-colors hover:border-[#C86B8B]/45 light:hover:border-[#8C3D63]/45">
+            {item.imagenUrl && (
+              <div class="aspect-square w-full overflow-hidden bg-[#12080D] light:bg-[#FDF6F9] border-b border-white/8 light:border-[#8C3D63]/15">
+                <img
+                  src={item.imagenUrl}
+                  alt={item.titulo}
+                  width="440"
+                  height="440"
+                  loading="lazy"
+                  class="w-full h-full object-cover object-center"
+                />
+              </div>
+            )}
+
+            <div class="p-3.5 sm:p-4 flex-1 flex flex-col items-center justify-center text-center gap-2">
+              <h3 class="font-serif font-bold text-[17px] sm:text-lg text-[#FAF2F6] light:text-[#1A0B12] leading-snug break-words">
+                {item.titulo}
+              </h3>
+
+              <p class="text-xs sm:text-[13px] font-medium text-[#D2C6CC] light:text-[#4A3842] leading-snug break-words">
+                {item.comentario}
+              </p>
+
+              <!-- Calificación con corazones -->
+              <div
+                class="pt-1 flex items-center justify-center gap-1"
+                aria-label={`Calificación: ${rating} de 5 corazones`}
+              >
+                {HEART_SLOTS.map((slot) => (
+                  <svg
+                    class:list={[
+                      'w-3.5 h-3.5 sm:w-4 sm:h-4',
+                      slot <= rating
+                        ? 'fill-[#C86B8B] light:fill-[#B85779]'
+                        : 'fill-white/15 light:fill-[#8C3D63]/20',
+                    ]}
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                  </svg>
+                ))}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+
+  <!-- Controles debajo de las tarjetas: botón minimalista + flechas discretas en PC -->
+  <div class="mt-5 flex items-center justify-center sm:justify-between gap-3">
     <div class="hidden sm:block w-[84px]" aria-hidden="true" />
 
     <button
@@ -77,71 +140,9 @@ const formatFecha = (iso?: string) => {
       </button>
     </div>
   </div>
-
-  <!-- Estado vacío sutil cuando aún no hay reseñas -->
-  <p
-    data-reviews-empty
-    class:list={[
-      'text-center font-serif italic text-base sm:text-lg text-[#B8AEB3] light:text-[#6B5862] py-4',
-      resenas.length > 0 && 'hidden',
-    ]}
-  >
-    Aún no hay reseñas publicadas. Sé la primera persona en contar cómo llegó tu pedido.
-  </p>
-
-  <!-- Carrusel horizontal deslizable de una sola fila -->
-  <div
-    data-reviews-grid
-    class:list={[
-      'flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-4 pb-4 no-scrollbar -mx-4 px-4 md:mx-0 md:px-0',
-      resenas.length === 0 && 'hidden',
-    ]}
-  >
-    {resenas.map((item) => (
-      <article class="shrink-0 w-[260px] sm:w-[290px] snap-start rounded-2xl bg-[#160B11]/80 light:bg-white/95 border border-white/10 light:border-[#8C3D63]/22 overflow-hidden flex flex-col transition-colors hover:border-[#C86B8B]/40 light:hover:border-[#8C3D63]/45">
-        {item.imagenUrl && (
-          <div class="aspect-[4/5] w-full overflow-hidden bg-[#12080D] light:bg-[#FDF6F9] border-b border-white/8 light:border-[#8C3D63]/15">
-            <img
-              src={item.imagenUrl}
-              alt={item.titulo}
-              width="540"
-              height="675"
-              loading="lazy"
-              class="w-full h-full object-cover object-center"
-            />
-          </div>
-        )}
-
-        <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-          <div class="space-y-2">
-            <h3 class="font-serif text-xl sm:text-[22px] text-[#FAF2F6] light:text-[#1A0B12] leading-snug">
-              {item.titulo}
-            </h3>
-            <p class="text-[13.5px] sm:text-sm text-[#B8AEB3] light:text-[#5B4852] leading-relaxed whitespace-pre-line break-words">
-              {item.comentario}
-            </p>
-          </div>
-
-          <footer class="pt-3 border-t border-white/8 light:border-[#8C3D63]/15 flex items-center justify-between gap-3">
-            <span class="font-serif italic text-base text-[#C86B8B] light:text-[#8C3D63] truncate">
-              — {item.autor || 'Anónimo'}
-            </span>
-            {item.fecha && (
-              <time
-                datetime={item.fecha}
-                class="text-[11px] text-white/35 light:text-[#6B5862]/75 shrink-0"
-              >
-                {formatFecha(item.fecha)}
-              </time>
-            )}
-          </footer>
-        </div>
-      </article>
-    ))}
-  </div>
 </section>
 
-<!-- Modal oscuro minimalista para enviar reseña (sin neón ni estrellas) -->
+<!-- Modal oscuro minimalista para enviar reseña -->
 <div
   data-review-modal
   role="dialog"
@@ -189,22 +190,30 @@ const formatFecha = (iso?: string) => {
         />
       </div>
 
-      <!-- Nombre o seudónimo (opcional) -->
+      <!-- Calificación interactiva con 5 corazones -->
       <div>
-        <label
-          for="review-autor"
-          class="block text-xs text-[#B8AEB3] light:text-[#5B4852] mb-1.5"
-        >
-          Nombre o seudónimo <span class="text-white/40 light:text-[#6B5862]/70">(opcional)</span>
-        </label>
-        <input
-          id="review-autor"
-          name="autor"
-          type="text"
-          maxlength="40"
-          placeholder="Anónimo"
-          class="w-full h-11 px-3.5 rounded-xl bg-black/35 light:bg-[#FDF6F9] border border-white/12 light:border-[#8C3D63]/28 text-sm text-[#FAF2F6] light:text-[#1A0B12] placeholder:text-white/30 light:placeholder:text-[#6B5862]/60 focus:outline-none focus:border-[#C86B8B] light:focus:border-[#8C3D63] transition-colors"
-        />
+        <span class="block text-xs text-[#B8AEB3] light:text-[#5B4852] mb-2">
+          Calificación <span class="text-[#C86B8B] light:text-[#8C3D63]">*</span>
+        </span>
+        <input type="hidden" name="calificacion" value="5" data-review-rating-input />
+        <div class="flex items-center gap-2" role="radiogroup" aria-label="Selecciona tu calificación">
+          {HEART_SLOTS.map((slot) => (
+            <button
+              type="button"
+              data-heart-btn={slot}
+              aria-label={`${slot} ${slot === 1 ? 'corazón' : 'corazones'}`}
+              class="p-1 transition-transform active:scale-90 hover:scale-110 cursor-pointer"
+            >
+              <svg
+                class="w-6 h-6 fill-[#C86B8B] light:fill-[#B85779] transition-colors"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+            </button>
+          ))}
+        </div>
       </div>
 
       <!-- Título corto -->
@@ -214,7 +223,7 @@ const formatFecha = (iso?: string) => {
             Título corto <span class="text-[#C86B8B] light:text-[#8C3D63]">*</span>
           </label>
           <span data-titulo-count class="text-[11px] text-white/35 light:text-[#6B5862]/70 tabular-nums">
-            0/40
+            0/25
           </span>
         </div>
         <input
@@ -223,30 +232,30 @@ const formatFecha = (iso?: string) => {
           type="text"
           required
           minlength="2"
-          maxlength="40"
+          maxlength="25"
           placeholder="Me encantó todo"
           class="w-full h-11 px-3.5 rounded-xl bg-black/35 light:bg-[#FDF6F9] border border-white/12 light:border-[#8C3D63]/28 text-sm text-[#FAF2F6] light:text-[#1A0B12] placeholder:text-white/30 light:placeholder:text-[#6B5862]/60 focus:outline-none focus:border-[#C86B8B] light:focus:border-[#8C3D63] transition-colors"
         />
       </div>
 
-      <!-- Comentario -->
+      <!-- Comentario breve (máx. 60 caracteres) -->
       <div>
         <div class="flex items-center justify-between mb-1.5">
           <label for="review-comentario" class="text-xs text-[#B8AEB3] light:text-[#5B4852]">
-            Comentario <span class="text-[#C86B8B] light:text-[#8C3D63]">*</span>
+            Reseña breve <span class="text-[#C86B8B] light:text-[#8C3D63]">*</span>
           </label>
           <span data-comentario-count class="text-[11px] text-white/35 light:text-[#6B5862]/70 tabular-nums">
-            0/250
+            0/60
           </span>
         </div>
         <textarea
           id="review-comentario"
           name="comentario"
           required
-          minlength="5"
-          maxlength="250"
-          rows="4"
-          placeholder="Cuéntanos qué tal te pareció tu prenda o accesorio..."
+          minlength="3"
+          maxlength="60"
+          rows="2"
+          placeholder="Me encantó todo, la atención todo que ver"
           class="w-full px-3.5 py-2.5 rounded-xl bg-black/35 light:bg-[#FDF6F9] border border-white/12 light:border-[#8C3D63]/28 text-sm text-[#FAF2F6] light:text-[#1A0B12] placeholder:text-white/30 light:placeholder:text-[#6B5862]/60 focus:outline-none focus:border-[#C86B8B] light:focus:border-[#8C3D63] transition-colors resize-none"
         />
       </div>
@@ -291,7 +300,7 @@ const formatFecha = (iso?: string) => {
             data-review-preview
             src=""
             alt="Vista previa de la foto seleccionada"
-            class="w-24 h-30 object-cover rounded-xl border border-white/12 light:border-[#8C3D63]/25"
+            class="w-24 h-24 object-cover rounded-xl border border-white/12 light:border-[#8C3D63]/25"
           />
         </div>
       </div>
@@ -317,6 +326,8 @@ const formatFecha = (iso?: string) => {
 
 <script>
   const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+  const HEART_PATH =
+    'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z';
 
   const openBtn = document.querySelector<HTMLButtonElement>('[data-open-review-modal]');
   const closeBtn = document.querySelector<HTMLButtonElement>('[data-close-review-modal]');
@@ -324,6 +335,9 @@ const formatFecha = (iso?: string) => {
   const form = document.querySelector<HTMLFormElement>('[data-review-form]');
   const submitBtn = document.querySelector<HTMLButtonElement>('[data-review-submit]');
   const feedbackEl = document.querySelector<HTMLElement>('[data-review-feedback]');
+
+  const ratingInput = document.querySelector<HTMLInputElement>('[data-review-rating-input]');
+  const heartBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-heart-btn]'));
 
   const tituloInput = document.querySelector<HTMLInputElement>('#review-titulo');
   const tituloCount = document.querySelector<HTMLElement>('[data-titulo-count]');
@@ -342,15 +356,38 @@ const formatFecha = (iso?: string) => {
   const reviewsPrevBtn = document.querySelector<HTMLButtonElement>('[data-reviews-prev]');
   const reviewsNextBtn = document.querySelector<HTMLButtonElement>('[data-reviews-next]');
 
+  let selectedRating = 5;
+  let previewObjectUrl = '';
+
+  const renderHeartPicker = (value: number) => {
+    selectedRating = value;
+    if (ratingInput) ratingInput.value = String(value);
+    heartBtns.forEach((btn) => {
+      const slot = Number(btn.getAttribute('data-heart-btn') || '0');
+      const svg = btn.querySelector('svg');
+      if (!svg) return;
+      const active = slot <= value;
+      svg.classList.toggle('fill-[#C86B8B]', active);
+      svg.classList.toggle('light:fill-[#B85779]', active);
+      svg.classList.toggle('fill-white/15', !active);
+      svg.classList.toggle('light:fill-[#8C3D63]/20', !active);
+    });
+  };
+
+  heartBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const slot = Number(btn.getAttribute('data-heart-btn') || '5');
+      renderHeartPicker(slot);
+    });
+  });
+
   reviewsPrevBtn?.addEventListener('click', () => {
-    reviewsGrid?.scrollBy({ left: -300, behavior: 'smooth' });
+    reviewsGrid?.scrollBy({ left: -260, behavior: 'smooth' });
   });
 
   reviewsNextBtn?.addEventListener('click', () => {
-    reviewsGrid?.scrollBy({ left: 300, behavior: 'smooth' });
+    reviewsGrid?.scrollBy({ left: 260, behavior: 'smooth' });
   });
-
-  let previewObjectUrl = '';
 
   const setFeedback = (msg: string, type: 'error' | 'success' | 'clear') => {
     if (!feedbackEl) return;
@@ -435,11 +472,11 @@ const formatFecha = (iso?: string) => {
   });
 
   tituloInput?.addEventListener('input', () => {
-    if (tituloCount) tituloCount.textContent = `${tituloInput.value.length}/40`;
+    if (tituloCount) tituloCount.textContent = `${tituloInput.value.length}/25`;
   });
 
   comentarioInput?.addEventListener('input', () => {
-    if (comentarioCount) comentarioCount.textContent = `${comentarioInput.value.length}/250`;
+    if (comentarioCount) comentarioCount.textContent = `${comentarioInput.value.length}/60`;
   });
 
   fileInput?.addEventListener('change', () => {
@@ -467,20 +504,21 @@ const formatFecha = (iso?: string) => {
   fileClearBtn?.addEventListener('click', clearSelectedFile);
 
   const buildSafeReviewCard = (item: {
-    autor: string;
     titulo: string;
     comentario: string;
+    calificacion?: number;
     imagenUrl?: string;
-    fecha?: string;
   }) => {
+    const rating = Math.min(5, Math.max(1, Math.round(Number(item.calificacion) || 5)));
+
     const article = document.createElement('article');
     article.className =
-      'shrink-0 w-[260px] sm:w-[290px] snap-start rounded-2xl bg-[#160B11]/80 light:bg-white/95 border border-white/10 light:border-[#8C3D63]/22 overflow-hidden flex flex-col transition-colors hover:border-[#C86B8B]/40 light:hover:border-[#8C3D63]/45';
+      'shrink-0 w-[176px] sm:w-[215px] md:w-[235px] snap-start rounded-2xl bg-[#160B11]/85 light:bg-white/95 border border-white/10 light:border-[#8C3D63]/22 overflow-hidden flex flex-col transition-colors hover:border-[#C86B8B]/45 light:hover:border-[#8C3D63]/45';
 
     if (item.imagenUrl) {
       const mediaWrap = document.createElement('div');
       mediaWrap.className =
-        'aspect-[4/5] w-full overflow-hidden bg-[#12080D] light:bg-[#FDF6F9] border-b border-white/8 light:border-[#8C3D63]/15';
+        'aspect-square w-full overflow-hidden bg-[#12080D] light:bg-[#FDF6F9] border-b border-white/8 light:border-[#8C3D63]/15';
       const img = document.createElement('img');
       img.src = item.imagenUrl;
       img.alt = item.titulo;
@@ -491,46 +529,44 @@ const formatFecha = (iso?: string) => {
     }
 
     const body = document.createElement('div');
-    body.className = 'p-5 flex-1 flex flex-col justify-between gap-4';
-
-    const textWrap = document.createElement('div');
-    textWrap.className = 'space-y-2';
+    body.className =
+      'p-3.5 sm:p-4 flex-1 flex flex-col items-center justify-center text-center gap-2';
 
     const h3 = document.createElement('h3');
-    h3.className = 'font-serif text-xl sm:text-[22px] text-[#FAF2F6] light:text-[#1A0B12] leading-snug';
+    h3.className =
+      'font-serif font-bold text-[17px] sm:text-lg text-[#FAF2F6] light:text-[#1A0B12] leading-snug break-words';
     h3.textContent = item.titulo;
 
     const p = document.createElement('p');
     p.className =
-      'text-[13.5px] sm:text-sm text-[#B8AEB3] light:text-[#5B4852] leading-relaxed whitespace-pre-line break-words';
+      'text-xs sm:text-[13px] font-medium text-[#D2C6CC] light:text-[#4A3842] leading-snug break-words';
     p.textContent = item.comentario;
 
-    textWrap.appendChild(h3);
-    textWrap.appendChild(p);
+    const heartsRow = document.createElement('div');
+    heartsRow.className = 'pt-1 flex items-center justify-center gap-1';
+    heartsRow.setAttribute('aria-label', `Calificación: ${rating} de 5 corazones`);
 
-    const footer = document.createElement('footer');
-    footer.className =
-      'pt-3 border-t border-white/8 light:border-[#8C3D63]/15 flex items-center justify-between gap-3';
-
-    const authorSpan = document.createElement('span');
-    authorSpan.className = 'font-serif italic text-base text-[#C86B8B] light:text-[#8C3D63] truncate';
-    authorSpan.textContent = `— ${item.autor || 'Anónimo'}`;
-    footer.appendChild(authorSpan);
-
-    if (item.fecha) {
-      const timeEl = document.createElement('time');
-      timeEl.dateTime = item.fecha;
-      timeEl.className = 'text-[11px] text-white/35 light:text-[#6B5862]/75 shrink-0';
-      timeEl.textContent = new Intl.DateTimeFormat('es-VE', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-      }).format(new Date(item.fecha));
-      footer.appendChild(timeEl);
+    for (let i = 1; i <= 5; i++) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute(
+        'class',
+        `w-3.5 h-3.5 sm:w-4 sm:h-4 ${
+          i <= rating
+            ? 'fill-[#C86B8B] light:fill-[#B85779]'
+            : 'fill-white/15 light:fill-[#8C3D63]/20'
+        }`
+      );
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', HEART_PATH);
+      svg.appendChild(path);
+      heartsRow.appendChild(svg);
     }
 
-    body.appendChild(textWrap);
-    body.appendChild(footer);
+    body.appendChild(h3);
+    body.appendChild(p);
+    body.appendChild(heartsRow);
     article.appendChild(body);
     return article;
   };
@@ -543,14 +579,14 @@ const formatFecha = (iso?: string) => {
     const comentarioVal = (comentarioInput?.value || '').trim();
     const selectedFile = fileInput?.files?.[0];
 
-    if (tituloVal.length < 2 || tituloVal.length > 40) {
-      setFeedback('Escribe un título corto (entre 2 y 40 caracteres).', 'error');
+    if (tituloVal.length < 2 || tituloVal.length > 25) {
+      setFeedback('Escribe un título corto (entre 2 y 25 caracteres).', 'error');
       tituloInput?.focus();
       return;
     }
 
-    if (comentarioVal.length < 5 || comentarioVal.length > 250) {
-      setFeedback('Escribe tu comentario (entre 5 y 250 caracteres).', 'error');
+    if (comentarioVal.length < 3 || comentarioVal.length > 60) {
+      setFeedback('Escribe tu reseña breve (entre 3 y 60 caracteres).', 'error');
       comentarioInput?.focus();
       return;
     }
@@ -567,6 +603,7 @@ const formatFecha = (iso?: string) => {
 
     try {
       const formData = new FormData(form);
+      formData.set('calificacion', String(selectedRating));
       const res = await fetch('/api/resenas', {
         method: 'POST',
         body: formData,
@@ -588,11 +625,12 @@ const formatFecha = (iso?: string) => {
       }
 
       form.reset();
+      renderHeartPicker(5);
       clearSelectedFile();
-      if (tituloCount) tituloCount.textContent = '0/40';
-      if (comentarioCount) comentarioCount.textContent = '0/250';
+      if (tituloCount) tituloCount.textContent = '0/25';
+      if (comentarioCount) comentarioCount.textContent = '0/60';
 
-      setFeedback('¡Gracias por compartir tu reseña! Ya aparece en la tienda.', 'success');
+      setFeedback('¡Gracias por tu reseña! Ya aparece en la tienda.', 'success');
       setTimeout(() => {
         closeModal();
         setFeedback('', 'clear');
@@ -607,4 +645,3 @@ const formatFecha = (iso?: string) => {
     }
   });
 </script>
-

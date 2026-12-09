@@ -4,11 +4,10 @@ import imageUrlBuilder from '@sanity/image-url';
 
 export const prerender = false;
 
-const MAX_AUTOR = 40;
 const MIN_TITULO = 2;
-const MAX_TITULO = 40;
-const MIN_COMENTARIO = 5;
-const MAX_COMENTARIO = 250;
+const MAX_TITULO = 25;
+const MIN_COMENTARIO = 3;
+const MAX_COMENTARIO = 60;
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024; // 2 MB
 
 const ALLOWED_IMAGE_TYPES = new Set([
@@ -150,9 +149,12 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     return jsonResponse({ ok: true }, 200);
   }
 
-  const autorClean = sanitizePlainText(formData.get('autor'), MAX_AUTOR);
   const tituloClean = sanitizePlainText(formData.get('titulo'), MAX_TITULO);
   const comentarioClean = sanitizePlainText(formData.get('comentario'), MAX_COMENTARIO);
+  const rawRating = Number(formData.get('calificacion'));
+  const calificacion = Number.isFinite(rawRating)
+    ? Math.min(5, Math.max(1, Math.round(rawRating)))
+    : 5;
 
   if (tituloClean.length < MIN_TITULO || tituloClean.length > MAX_TITULO) {
     return jsonResponse(
@@ -241,14 +243,13 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   }
 
   const fecha = new Date().toISOString();
-  const autorFinal = autorClean || 'Anónimo';
 
   try {
     const created = await writeClient.create({
       _type: 'resena',
-      autor: autorClean || '',
       titulo: tituloClean,
       comentario: comentarioClean,
+      calificacion,
       ...(imageField ? { imagen: imageField } : {}),
       aprobada: true,
       fecha,
@@ -259,9 +260,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         ok: true,
         resena: {
           _id: created._id,
-          autor: autorFinal,
           titulo: tituloClean,
           comentario: comentarioClean,
+          calificacion,
           imagenUrl: uploadedImageUrl,
           fecha,
         },

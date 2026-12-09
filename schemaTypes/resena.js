@@ -17,24 +17,36 @@ export const resena = defineType({
       name: 'titulo',
       title: 'Título corto',
       type: 'string',
-      description: 'Ej: Me encantó todo (máximo 40 caracteres).',
+      description: 'Ej: Me encantó todo (máximo 25 caracteres).',
       validation: (Rule) =>
         Rule.required()
           .min(2)
-          .max(40)
-          .error('El título es obligatorio (entre 2 y 40 caracteres).'),
+          .max(25)
+          .error('El título es obligatorio (entre 2 y 25 caracteres).'),
     }),
     defineField({
       name: 'comentario',
       title: 'Comentario',
       type: 'text',
-      rows: 4,
-      description: 'Opinión del cliente sobre su pedido (máximo 250 caracteres).',
+      rows: 3,
+      description: 'Frase breve del cliente sobre su pedido (máximo 60 caracteres).',
       validation: (Rule) =>
         Rule.required()
-          .min(5)
-          .max(250)
-          .error('El comentario es obligatorio (entre 5 y 250 caracteres).'),
+          .min(3)
+          .max(60)
+          .error('El comentario es obligatorio (entre 3 y 60 caracteres).'),
+    }),
+    defineField({
+      name: 'calificacion',
+      title: 'Calificación (1 a 5 corazones)',
+      type: 'number',
+      initialValue: 5,
+      validation: (Rule) =>
+        Rule.required()
+          .integer()
+          .min(1)
+          .max(5)
+          .error('La calificación debe ser un número entero entre 1 y 5.'),
     }),
     defineField({
       name: 'imagen',
@@ -72,16 +84,16 @@ export const resena = defineType({
   preview: {
     select: {
       title: 'titulo',
-      autor: 'autor',
+      calificacion: 'calificacion',
       aprobada: 'aprobada',
       media: 'imagen',
     },
-    prepare({ title, autor, aprobada, media }) {
-      const firmante = autor && autor.trim() ? autor.trim() : 'Anónimo';
+    prepare({ title, calificacion, aprobada, media }) {
+      const hearts = '♥'.repeat(Math.min(5, Math.max(1, Number(calificacion) || 5)));
       const estado = aprobada === false ? 'Oculta' : 'Visible';
       return {
         title: title || 'Reseña sin título',
-        subtitle: `${firmante} · ${estado}`,
+        subtitle: `${hearts} · ${estado}`,
         media,
       };
     },
