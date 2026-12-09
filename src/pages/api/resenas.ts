@@ -103,6 +103,28 @@ function jsonResponse(body: Record<string, unknown>, status = 200) {
 }
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
+  // Validación same-origin compatible con proxy de Vercel (x-forwarded-host)
+  const originHeader = request.headers.get('origin');
+  const forwardedHost = (
+    request.headers.get('x-forwarded-host') ||
+    request.headers.get('host') ||
+    ''
+  )
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
+
+  if (originHeader && forwardedHost) {
+    try {
+      const originHost = new URL(originHeader).host.toLowerCase();
+      if (originHost !== forwardedHost) {
+        return jsonResponse({ ok: false, error: 'Origen no permitido.' }, 403);
+      }
+    } catch {
+      return jsonResponse({ ok: false, error: 'Origen no válido.' }, 403);
+    }
+  }
+
   const ip =
     request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
     clientAddress ||

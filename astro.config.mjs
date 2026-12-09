@@ -38,6 +38,9 @@ integrations.push(react());
 export default defineConfig({
   output: 'static',
   adapter: vercel(),
+  security: {
+    checkOrigin: false,
+  },
   integrations,
   vite: {
     plugins: [tailwindcss()],
