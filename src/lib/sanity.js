@@ -35,7 +35,7 @@ const PRODUCTOS_QUERY = `*[_type == "producto" && defined(nombre) && defined(pre
   _id,
   nombre,
   precio,
-  "categoria": coalesce(categoria->nombre, "Sin categoría"),
+  "categoria": coalesce(categoria->nombre, categoria, "Sin categoría"),
   imagenes[]{
     asset,
     hotspot,
@@ -54,6 +54,19 @@ const CATEGORIAS_QUERY = `*[_type == "categoria" && defined(nombre)] | order(coa
   _id,
   nombre,
   orden
+}`;
+
+const RESENAS_QUERY = `*[_type == "resena" && coalesce(aprobada, true) == true && defined(titulo) && defined(comentario)] | order(coalesce(fecha, _createdAt) desc) {
+  _id,
+  autor,
+  titulo,
+  comentario,
+  imagen{
+    asset,
+    hotspot,
+    crop
+  },
+  "fecha": coalesce(fecha, _createdAt)
 }`;
 
 function sortProductos(items) {
@@ -149,5 +162,37 @@ export async function getCategorias() {
 
   // Cuando Sanity está conectado, devuelve exclusivamente las categorías creadas en /admin
   return list;
+}
+
+export async function getResenas() {
+  if (!sanityClient) {
+    return [];
+  }
+
+  try {
+    const docs = await sanityClient.fetch(RESENAS_QUERY);
+    if (!Array.isArray(docs)) return [];
+
+    return docs.map((item) => ({
+      _id: item._id,
+      autor:
+        typeof item.autor === 'string' && item.autor.trim()
+          ? item.autor.trim()
+          : 'Anónimo',
+      titulo: typeof item.titulo === 'string' ? item.titulo.trim() : '',
+      comentario: typeof item.comentario === 'string' ? item.comentario.trim() : '',
+      imagenUrl:
+        item.imagen && item.imagen.asset
+          ? urlFor(item.imagen)?.auto('format').width(720).url() || ''
+          : '',
+      fecha: typeof item.fecha === 'string' ? item.fecha : '',
+    }));
+  } catch (error) {
+    console.warn(
+      "[ALEJANDRA'S] No se pudieron cargar las reseñas desde Sanity:",
+      error instanceof Error ? error.message : error
+    );
+    return [];
+  }
 }
 

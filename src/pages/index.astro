@@ -3,12 +3,14 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import BrandLogo from '../components/BrandLogo.astro';
 import StoreFooter from '../components/StoreFooter.astro';
+import CustomerReviews from '../components/CustomerReviews.astro';
 import { BRAND } from '../config/brand.js';
-import { getCategorias, getProductos } from '../lib/sanity.js';
+import { getCategorias, getProductos, getResenas } from '../lib/sanity.js';
 import { formatPrecio } from '../lib/whatsapp.js';
 
 const productos = await getProductos();
 const categorias = await getCategorias();
+const resenas = await getResenas();
 
 const totalArticulos = productos.length;
 const nuevos = productos.filter((p) => p.nuevo && !p.agotado);
@@ -158,6 +160,9 @@ const previewThumbs = productos.slice(0, 3);
         ))}
       </div>
     </section>
+
+    <!-- 5. Reseñas de Clientes -->
+    <CustomerReviews resenas={resenas} />
   </main>
 
   <!-- 5, 6 y 7. Bloque Footer full-width (Redes + Información + Cruces) -->

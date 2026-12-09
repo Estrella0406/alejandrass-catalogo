@@ -63,6 +63,17 @@ export default defineConfig({
                     { field: 'nombre', direction: 'asc' },
                   ])
               ),
+            S.divider(),
+            S.listItem()
+              .title('Reseñas de Clientes')
+              .child(
+                S.documentTypeList('resena')
+                  .title('Reseñas')
+                  .defaultOrdering([
+                    { field: 'fecha', direction: 'desc' },
+                    { field: '_createdAt', direction: 'desc' },
+                  ])
+              ),
           ]),
     }),
   ],

@@ -1,0 +1,570 @@
+---
+interface ResenaItem {
+  _id: string;
+  autor: string;
+  titulo: string;
+  comentario: string;
+  imagenUrl?: string;
+  fecha?: string;
+}
+
+interface Props {
+  resenas: ResenaItem[];
+}
+
+const { resenas = [] } = Astro.props;
+
+const formatFecha = (iso?: string) => {
+  if (!iso) return '';
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat('es-VE', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(date);
+};
+---
+
+<section
+  id="resenas"
+  aria-label="Reseñas de clientes"
+  class="w-full scroll-mt-20 pt-7 border-t border-white/12 light:border-[#8C3D63]/25 reveal reveal-up"
+>
+  <!-- Encabezado con el mismo estilo tipográfico que COLECCIONES / REDES / INFORMACIÓN -->
+  <div class="flex items-center gap-4 mb-5">
+    <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
+    <h2 class="font-display text-xs tracking-widest sm:tracking-[0.26em] text-white/90 light:text-[#1A0B12]/80 uppercase text-center">
+      RESEÑAS DE CLIENTES
+    </h2>
+    <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
+  </div>
+
+  <!-- Botón minimalista con el mismo borde fino de las píldoras de COLECCIONES -->
+  <div class="flex justify-center mb-6">
+    <button
+      type="button"
+      data-open-review-modal
+      class="px-4 py-2 rounded-full bg-black/35 light:bg-white border border-white/15 light:border-[#8C3D63]/35 text-xs sm:text-[13px] text-neutral-200 light:text-[#1A0B12] hover:border-[#C86B8B] hover:text-white light:hover:border-[#8C3D63] light:hover:text-[#8C3D63] active:scale-95 transition-all cursor-pointer"
+    >
+      + Dejar mi reseña
+    </button>
+  </div>
+
+  <!-- Estado vacío sutil cuando aún no hay reseñas -->
+  <p
+    data-reviews-empty
+    class:list={[
+      'text-center font-serif italic text-base sm:text-lg text-[#B8AEB3] light:text-[#6B5862] py-4',
+      resenas.length > 0 && 'hidden',
+    ]}
+  >
+    Aún no hay reseñas publicadas. Sé la primera persona en contar cómo llegó tu pedido.
+  </p>
+
+  <!-- Cuadrícula limpia y elegante de reseñas -->
+  <div
+    data-reviews-grid
+    class:list={[
+      'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5',
+      resenas.length === 0 && 'hidden',
+    ]}
+  >
+    {resenas.map((item) => (
+      <article class="rounded-2xl bg-[#160B11]/80 light:bg-white/95 border border-white/10 light:border-[#8C3D63]/22 overflow-hidden flex flex-col transition-colors hover:border-[#C86B8B]/40 light:hover:border-[#8C3D63]/45">
+        {item.imagenUrl && (
+          <div class="aspect-[4/5] w-full overflow-hidden bg-[#12080D] light:bg-[#FDF6F9] border-b border-white/8 light:border-[#8C3D63]/15">
+            <img
+              src={item.imagenUrl}
+              alt={item.titulo}
+              width="540"
+              height="675"
+              loading="lazy"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+        )}
+
+        <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <h3 class="font-serif text-xl sm:text-[22px] text-[#FAF2F6] light:text-[#1A0B12] leading-snug">
+              {item.titulo}
+            </h3>
+            <p class="text-[13.5px] sm:text-sm text-[#B8AEB3] light:text-[#5B4852] leading-relaxed whitespace-pre-line break-words">
+              {item.comentario}
+            </p>
+          </div>
+
+          <footer class="pt-3 border-t border-white/8 light:border-[#8C3D63]/15 flex items-center justify-between gap-3">
+            <span class="font-serif italic text-base text-[#C86B8B] light:text-[#8C3D63] truncate">
+              — {item.autor || 'Anónimo'}
+            </span>
+            {item.fecha && (
+              <time
+                datetime={item.fecha}
+                class="text-[11px] text-white/35 light:text-[#6B5862]/75 shrink-0"
+              >
+                {formatFecha(item.fecha)}
+              </time>
+            )}
+          </footer>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<!-- Modal oscuro minimalista para enviar reseña (sin neón ni estrellas) -->
+<div
+  data-review-modal
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="review-modal-title"
+  class="hidden fixed inset-0 z-50 bg-black/78 backdrop-blur-sm items-end sm:items-center justify-center p-0 sm:p-4"
+>
+  <div
+    data-review-modal-sheet
+    class="animate-sheet-up relative w-full sm:max-w-md max-h-[88dvh] overflow-y-auto no-scrollbar rounded-t-3xl sm:rounded-3xl bg-[#160B11] light:bg-white border-t sm:border border-white/12 light:border-[#8C3D63]/30 pt-3 px-5 pb-6 shadow-2xl"
+  >
+    <div class="w-10 h-1 rounded-full bg-white/20 light:bg-[#1A0B12]/15 mx-auto mb-3 sm:hidden" aria-hidden="true" />
+
+    <button
+      type="button"
+      data-close-review-modal
+      aria-label="Cerrar formulario de reseña"
+      class="absolute top-3.5 right-4 w-9 h-9 rounded-full bg-black/45 light:bg-[#FDF6F9] border border-white/15 light:border-[#8C3D63]/30 text-white light:text-[#1A0B12] text-lg leading-none flex items-center justify-center hover:border-[#C86B8B] hover:text-[#C86B8B] transition-colors cursor-pointer"
+    >
+      ×
+    </button>
+
+    <div class="pr-10 mb-5">
+      <p class="font-display text-[10px] tracking-[0.26em] text-[#C86B8B] light:text-[#8C3D63] uppercase">
+        TU EXPERIENCIA
+      </p>
+      <h3
+        id="review-modal-title"
+        class="font-serif text-2xl sm:text-[28px] text-[#FAF2F6] light:text-[#1A0B12] leading-tight mt-0.5"
+      >
+        Dejar mi reseña
+      </h3>
+    </div>
+
+    <form data-review-form class="space-y-4" novalidate>
+      <!-- Campo oculto honeypot anti-bots -->
+      <div class="sr-only" aria-hidden="true">
+        <label for="review-website">No llenar este campo</label>
+        <input
+          id="review-website"
+          name="website"
+          type="text"
+          tabindex="-1"
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Nombre o seudónimo (opcional) -->
+      <div>
+        <label
+          for="review-autor"
+          class="block text-xs text-[#B8AEB3] light:text-[#5B4852] mb-1.5"
+        >
+          Nombre o seudónimo <span class="text-white/40 light:text-[#6B5862]/70">(opcional)</span>
+        </label>
+        <input
+          id="review-autor"
+          name="autor"
+          type="text"
+          maxlength="40"
+          placeholder="Anónimo"
+          class="w-full h-11 px-3.5 rounded-xl bg-black/35 light:bg-[#FDF6F9] border border-white/12 light:border-[#8C3D63]/28 text-sm text-[#FAF2F6] light:text-[#1A0B12] placeholder:text-white/30 light:placeholder:text-[#6B5862]/60 focus:outline-none focus:border-[#C86B8B] light:focus:border-[#8C3D63] transition-colors"
+        />
+      </div>
+
+      <!-- Título corto -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="review-titulo" class="text-xs text-[#B8AEB3] light:text-[#5B4852]">
+            Título corto <span class="text-[#C86B8B] light:text-[#8C3D63]">*</span>
+          </label>
+          <span data-titulo-count class="text-[11px] text-white/35 light:text-[#6B5862]/70 tabular-nums">
+            0/40
+          </span>
+        </div>
+        <input
+          id="review-titulo"
+          name="titulo"
+          type="text"
+          required
+          minlength="2"
+          maxlength="40"
+          placeholder="Me encantó todo"
+          class="w-full h-11 px-3.5 rounded-xl bg-black/35 light:bg-[#FDF6F9] border border-white/12 light:border-[#8C3D63]/28 text-sm text-[#FAF2F6] light:text-[#1A0B12] placeholder:text-white/30 light:placeholder:text-[#6B5862]/60 focus:outline-none focus:border-[#C86B8B] light:focus:border-[#8C3D63] transition-colors"
+        />
+      </div>
+
+      <!-- Comentario -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="review-comentario" class="text-xs text-[#B8AEB3] light:text-[#5B4852]">
+            Comentario <span class="text-[#C86B8B] light:text-[#8C3D63]">*</span>
+          </label>
+          <span data-comentario-count class="text-[11px] text-white/35 light:text-[#6B5862]/70 tabular-nums">
+            0/250
+          </span>
+        </div>
+        <textarea
+          id="review-comentario"
+          name="comentario"
+          required
+          minlength="5"
+          maxlength="250"
+          rows="4"
+          placeholder="Cuéntanos qué tal te pareció tu prenda o accesorio..."
+          class="w-full px-3.5 py-2.5 rounded-xl bg-black/35 light:bg-[#FDF6F9] border border-white/12 light:border-[#8C3D63]/28 text-sm text-[#FAF2F6] light:text-[#1A0B12] placeholder:text-white/30 light:placeholder:text-[#6B5862]/60 focus:outline-none focus:border-[#C86B8B] light:focus:border-[#8C3D63] transition-colors resize-none"
+        />
+      </div>
+
+      <!-- Foto opcional (máx. 2MB) -->
+      <div>
+        <label
+          for="review-imagen"
+          class="block text-xs text-[#B8AEB3] light:text-[#5B4852] mb-1.5"
+        >
+          Foto de tu pedido <span class="text-white/40 light:text-[#6B5862]/70">(opcional · máx. 2 MB)</span>
+        </label>
+
+        <div class="flex items-center gap-3">
+          <label
+            for="review-imagen"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/35 light:bg-[#FDF6F9] border border-white/15 light:border-[#8C3D63]/30 text-xs text-neutral-200 light:text-[#1A0B12] hover:border-[#C86B8B] light:hover:border-[#8C3D63] transition-colors cursor-pointer"
+          >
+            <span>Subir foto</span>
+          </label>
+          <input
+            id="review-imagen"
+            name="imagen"
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/avif"
+            class="hidden"
+          />
+          <span data-review-file-name class="text-xs text-white/45 light:text-[#6B5862] truncate flex-1">
+            Sin archivo seleccionado
+          </span>
+          <button
+            type="button"
+            data-review-file-clear
+            class="hidden text-xs text-[#C86B8B] light:text-[#8C3D63] hover:underline cursor-pointer shrink-0"
+          >
+            Quitar
+          </button>
+        </div>
+
+        <div data-review-preview-wrap class="hidden mt-3">
+          <img
+            data-review-preview
+            src=""
+            alt="Vista previa de la foto seleccionada"
+            class="w-24 h-30 object-cover rounded-xl border border-white/12 light:border-[#8C3D63]/25"
+          />
+        </div>
+      </div>
+
+      <!-- Mensaje de estado / error -->
+      <p
+        data-review-feedback
+        role="alert"
+        class="hidden text-xs leading-relaxed px-3.5 py-2.5 rounded-xl border"
+      />
+
+      <!-- Botón de envío -->
+      <button
+        type="submit"
+        data-review-submit
+        class="w-full h-11 rounded-full bg-[#9E4263] hover:bg-[#B24E72] text-white font-medium text-sm tracking-wide transition-colors active:scale-[0.99] cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed"
+      >
+        Publicar reseña
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-open-review-modal]');
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-close-review-modal]');
+  const modal = document.querySelector<HTMLElement>('[data-review-modal]');
+  const form = document.querySelector<HTMLFormElement>('[data-review-form]');
+  const submitBtn = document.querySelector<HTMLButtonElement>('[data-review-submit]');
+  const feedbackEl = document.querySelector<HTMLElement>('[data-review-feedback]');
+
+  const tituloInput = document.querySelector<HTMLInputElement>('#review-titulo');
+  const tituloCount = document.querySelector<HTMLElement>('[data-titulo-count]');
+  const comentarioInput = document.querySelector<HTMLTextAreaElement>('#review-comentario');
+  const comentarioCount = document.querySelector<HTMLElement>('[data-comentario-count]');
+
+  const fileInput = document.querySelector<HTMLInputElement>('#review-imagen');
+  const fileNameEl = document.querySelector<HTMLElement>('[data-review-file-name]');
+  const fileClearBtn = document.querySelector<HTMLButtonElement>('[data-review-file-clear]');
+  const previewWrap = document.querySelector<HTMLElement>('[data-review-preview-wrap]');
+  const previewImg = document.querySelector<HTMLImageElement>('[data-review-preview]');
+
+  const reviewsGrid = document.querySelector<HTMLElement>('[data-reviews-grid]');
+  const reviewsEmpty = document.querySelector<HTMLElement>('[data-reviews-empty]');
+
+  let previewObjectUrl = '';
+
+  const setFeedback = (msg: string, type: 'error' | 'success' | 'clear') => {
+    if (!feedbackEl) return;
+    if (type === 'clear' || !msg) {
+      feedbackEl.classList.add('hidden');
+      feedbackEl.textContent = '';
+      return;
+    }
+    feedbackEl.textContent = msg;
+    feedbackEl.classList.remove(
+      'hidden',
+      'bg-red-950/40',
+      'border-red-400/30',
+      'text-red-200',
+      'light:bg-red-50',
+      'light:border-red-300',
+      'light:text-red-800',
+      'bg-[#2A111C]',
+      'border-[#C86B8B]/40',
+      'text-[#FAF2F6]',
+      'light:bg-[#FDF2F7]',
+      'light:border-[#8C3D63]/35',
+      'light:text-[#1A0B12]'
+    );
+    if (type === 'error') {
+      feedbackEl.classList.add(
+        'bg-red-950/40',
+        'border-red-400/30',
+        'text-red-200',
+        'light:bg-red-50',
+        'light:border-red-300',
+        'light:text-red-800'
+      );
+    } else {
+      feedbackEl.classList.add(
+        'bg-[#2A111C]',
+        'border-[#C86B8B]/40',
+        'text-[#FAF2F6]',
+        'light:bg-[#FDF2F7]',
+        'light:border-[#8C3D63]/35',
+        'light:text-[#1A0B12]'
+      );
+    }
+  };
+
+  const clearSelectedFile = () => {
+    if (previewObjectUrl) {
+      URL.revokeObjectURL(previewObjectUrl);
+      previewObjectUrl = '';
+    }
+    if (fileInput) fileInput.value = '';
+    if (fileNameEl) fileNameEl.textContent = 'Sin archivo seleccionado';
+    fileClearBtn?.classList.add('hidden');
+    previewWrap?.classList.add('hidden');
+    if (previewImg) previewImg.src = '';
+  };
+
+  const openModal = () => {
+    setFeedback('', 'clear');
+    modal?.classList.remove('hidden');
+    modal?.classList.add('flex');
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeModal = () => {
+    modal?.classList.add('hidden');
+    modal?.classList.remove('flex');
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+  };
+
+  openBtn?.addEventListener('click', openModal);
+  closeBtn?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      closeModal();
+    }
+  });
+
+  tituloInput?.addEventListener('input', () => {
+    if (tituloCount) tituloCount.textContent = `${tituloInput.value.length}/40`;
+  });
+
+  comentarioInput?.addEventListener('input', () => {
+    if (comentarioCount) comentarioCount.textContent = `${comentarioInput.value.length}/250`;
+  });
+
+  fileInput?.addEventListener('change', () => {
+    const file = fileInput.files?.[0];
+    if (!file) {
+      clearSelectedFile();
+      return;
+    }
+
+    if (file.size > MAX_IMAGE_BYTES) {
+      clearSelectedFile();
+      setFeedback('La foto supera el límite de 2 MB. Elige una imagen más ligera.', 'error');
+      return;
+    }
+
+    setFeedback('', 'clear');
+    if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+    previewObjectUrl = URL.createObjectURL(file);
+    if (fileNameEl) fileNameEl.textContent = file.name;
+    fileClearBtn?.classList.remove('hidden');
+    if (previewImg) previewImg.src = previewObjectUrl;
+    previewWrap?.classList.remove('hidden');
+  });
+
+  fileClearBtn?.addEventListener('click', clearSelectedFile);
+
+  const buildSafeReviewCard = (item: {
+    autor: string;
+    titulo: string;
+    comentario: string;
+    imagenUrl?: string;
+    fecha?: string;
+  }) => {
+    const article = document.createElement('article');
+    article.className =
+      'rounded-2xl bg-[#160B11]/80 light:bg-white/95 border border-white/10 light:border-[#8C3D63]/22 overflow-hidden flex flex-col transition-colors hover:border-[#C86B8B]/40 light:hover:border-[#8C3D63]/45';
+
+    if (item.imagenUrl) {
+      const mediaWrap = document.createElement('div');
+      mediaWrap.className =
+        'aspect-[4/5] w-full overflow-hidden bg-[#12080D] light:bg-[#FDF6F9] border-b border-white/8 light:border-[#8C3D63]/15';
+      const img = document.createElement('img');
+      img.src = item.imagenUrl;
+      img.alt = item.titulo;
+      img.loading = 'lazy';
+      img.className = 'w-full h-full object-cover object-center';
+      mediaWrap.appendChild(img);
+      article.appendChild(mediaWrap);
+    }
+
+    const body = document.createElement('div');
+    body.className = 'p-5 flex-1 flex flex-col justify-between gap-4';
+
+    const textWrap = document.createElement('div');
+    textWrap.className = 'space-y-2';
+
+    const h3 = document.createElement('h3');
+    h3.className = 'font-serif text-xl sm:text-[22px] text-[#FAF2F6] light:text-[#1A0B12] leading-snug';
+    h3.textContent = item.titulo;
+
+    const p = document.createElement('p');
+    p.className =
+      'text-[13.5px] sm:text-sm text-[#B8AEB3] light:text-[#5B4852] leading-relaxed whitespace-pre-line break-words';
+    p.textContent = item.comentario;
+
+    textWrap.appendChild(h3);
+    textWrap.appendChild(p);
+
+    const footer = document.createElement('footer');
+    footer.className =
+      'pt-3 border-t border-white/8 light:border-[#8C3D63]/15 flex items-center justify-between gap-3';
+
+    const authorSpan = document.createElement('span');
+    authorSpan.className = 'font-serif italic text-base text-[#C86B8B] light:text-[#8C3D63] truncate';
+    authorSpan.textContent = `— ${item.autor || 'Anónimo'}`;
+    footer.appendChild(authorSpan);
+
+    if (item.fecha) {
+      const timeEl = document.createElement('time');
+      timeEl.dateTime = item.fecha;
+      timeEl.className = 'text-[11px] text-white/35 light:text-[#6B5862]/75 shrink-0';
+      timeEl.textContent = new Intl.DateTimeFormat('es-VE', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      }).format(new Date(item.fecha));
+      footer.appendChild(timeEl);
+    }
+
+    body.appendChild(textWrap);
+    body.appendChild(footer);
+    article.appendChild(body);
+    return article;
+  };
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    setFeedback('', 'clear');
+
+    const tituloVal = (tituloInput?.value || '').trim();
+    const comentarioVal = (comentarioInput?.value || '').trim();
+    const selectedFile = fileInput?.files?.[0];
+
+    if (tituloVal.length < 2 || tituloVal.length > 40) {
+      setFeedback('Escribe un título corto (entre 2 y 40 caracteres).', 'error');
+      tituloInput?.focus();
+      return;
+    }
+
+    if (comentarioVal.length < 5 || comentarioVal.length > 250) {
+      setFeedback('Escribe tu comentario (entre 5 y 250 caracteres).', 'error');
+      comentarioInput?.focus();
+      return;
+    }
+
+    if (selectedFile && selectedFile.size > MAX_IMAGE_BYTES) {
+      setFeedback('La foto no puede superar los 2 MB.', 'error');
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Publicando...';
+    }
+
+    try {
+      const formData = new FormData(form);
+      const res = await fetch('/api/resenas', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await res.json().catch(() => ({ ok: false, error: 'Respuesta inesperada.' }));
+
+      if (!res.ok || !data.ok) {
+        setFeedback(data.error || 'No se pudo publicar tu reseña.', 'error');
+        return;
+      }
+
+      if (data.resena && reviewsGrid) {
+        reviewsEmpty?.classList.add('hidden');
+        reviewsGrid.classList.remove('hidden');
+        const newCard = buildSafeReviewCard(data.resena);
+        reviewsGrid.prepend(newCard);
+      }
+
+      form.reset();
+      clearSelectedFile();
+      if (tituloCount) tituloCount.textContent = '0/40';
+      if (comentarioCount) comentarioCount.textContent = '0/250';
+
+      setFeedback('¡Gracias por compartir tu reseña! Ya aparece en la tienda.', 'success');
+      setTimeout(() => {
+        closeModal();
+        setFeedback('', 'clear');
+      }, 1300);
+    } catch {
+      setFeedback('No se pudo conectar con el servidor. Intenta de nuevo.', 'error');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Publicar reseña';
+      }
+    }
+  });
+</script>
+
