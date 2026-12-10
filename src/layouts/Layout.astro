@@ -6,12 +6,26 @@ import { BRAND } from '../config/brand.js';
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
 }
 
 const {
   title = `${BRAND.name} · ${BRAND.handle}`,
   description = `${BRAND.subtitle} ${BRAND.location}. ${BRAND.catalogNote}.`,
+  ogImage = '/og-cover.jpg',
 } = Astro.props;
+
+const siteBase = (
+  import.meta.env.PUBLIC_SITE_URL ||
+  (typeof process !== 'undefined' &&
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL)
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL}`
+    : '') ||
+  'https://alejandrass-catalogo.vercel.app'
+).replace(/\/+$/, '');
+
+const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteBase}${ogImage}`;
+const canonicalUrl = `${siteBase}${Astro.url.pathname}`;
 ---
 
 <!doctype html>
@@ -23,9 +37,22 @@ const {
     <meta name="theme-color" content="#13080E" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={BRAND.name} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:image:secure_url" content={absoluteOgImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={BRAND.name} />
     <meta property="og:locale" content="es_VE" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -661,27 +661,41 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
         </div>
       </div>
 
-      <!-- Total + Generar pedido para WhatsApp -->
+      <!-- Total + Generar pedido + Vaciar bolsa -->
       <div data-cart-footer class="hidden pt-3.5 mt-3.5 border-t border-[#26262C] light:border-[#EBD9E2] space-y-3">
-        <div class="flex items-baseline justify-between">
+        <div class="flex items-baseline justify-between gap-3">
           <span class="text-xs uppercase tracking-[0.22em] text-[#A1A1AA] light:text-[#6B5862] font-semibold">SUBTOTAL ESTIMADO</span>
           <span data-cart-total class="font-serif text-3xl text-white light:text-[#9E4263] font-semibold tabular-nums">0$</span>
         </div>
 
-        <button
-          type="button"
-          data-cart-send-wa
-          class="w-full h-12 rounded-full bg-[#25D366] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 hover:brightness-105 active:scale-[0.98] transition-all shadow-[0_6px_20px_rgba(37,211,102,0.3)] cursor-pointer"
-        >
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.87 11.87 0 0 0 5.75 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.43Zm-8.46 18.32h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.88 9.88 0 0 1-1.51-5.24c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
-          </svg>
-          <span>Generar pedido para WhatsApp</span>
-        </button>
+        <div class="flex justify-center pt-0.5">
+          <button
+            type="button"
+            data-cart-send-wa
+            class="h-11 px-7 rounded-full bg-[#25D366] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 hover:brightness-105 active:scale-[0.98] transition-all shadow-[0_6px_20px_rgba(37,211,102,0.28)] cursor-pointer"
+          >
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.87 11.87 0 0 0 5.75 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.43Zm-8.46 18.32h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.88 9.88 0 0 1-1.51-5.24c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+            </svg>
+            <span>Generar pedido</span>
+          </button>
+        </div>
 
-        <p class="text-center text-xs text-[#A1A1AA] leading-relaxed">
-          Te respondemos por WhatsApp para confirmar, coordinar el pago y la entrega.
-        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pt-0.5">
+          <p class="text-center sm:text-left text-[11px] text-[#A1A1AA] light:text-[#6B5862] leading-relaxed">
+            Te respondemos por WhatsApp para confirmar, coordinar el pago y la entrega.
+          </p>
+          <button
+            type="button"
+            data-clear-cart
+            class="inline-flex items-center gap-1 text-[11px] text-[#A1A1AA] light:text-[#8C3D63] hover:text-[#C86B8B] light:hover:text-[#9E4263] underline-offset-4 hover:underline transition-colors cursor-pointer shrink-0"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14" />
+            </svg>
+            <span>Vaciar bolsa</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -805,6 +819,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
   const cartFooter = document.querySelector('[data-cart-footer]');
   const cartTotalEl = document.querySelector('[data-cart-total]');
   const cartSendWa = document.querySelector('[data-cart-send-wa]');
+  const clearCartBtn = document.querySelector('[data-clear-cart]');
   const cartErrorEl = document.querySelector('[data-cart-error]');
 
   const prefNombreInput = document.querySelector('[data-pref-nombre]');
@@ -894,6 +909,9 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
       total += subtotal;
       const tallaTxt = entry.talla ? ` [Talla ${entry.talla}]` : '';
       lines.push(`• ${entry.qty}x ${entry.nombre}${tallaTxt} — ${formatUsd(subtotal)}`);
+      if (typeof entry.imagenUrl === 'string' && entry.imagenUrl.startsWith('http')) {
+        lines.push(`  Foto: ${entry.imagenUrl}`);
+      }
     });
 
     lines.push('');
@@ -926,6 +944,13 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
     saveOrderPrefs();
     const url = buildCartWhatsAppLink();
     window.open(url, '_blank', 'noopener,noreferrer');
+  });
+
+  clearCartBtn?.addEventListener('click', () => {
+    if (cart.length === 0) return;
+    cart = [];
+    saveCart();
+    renderCart();
   });
 
   const renderCart = () => {
