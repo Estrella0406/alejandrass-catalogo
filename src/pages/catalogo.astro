@@ -152,13 +152,13 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
             data-search-input
             placeholder="Buscar collares, tops, correas..."
             aria-label="Buscar productos"
-            class="w-full h-11 pl-11 pr-10 rounded-full bg-black/40 light:bg-[#FDF6F9] border border-white/15 light:border-[#EBD9E2] text-sm text-white light:text-[#1A0B12] placeholder:text-[#A1A1AA]/85 light:placeholder:text-[#6B5862]/75 focus:outline-none focus:border-[#FF2E7E] transition-colors"
+            class="w-full h-11 pl-11 pr-10 rounded-full bg-black/40 light:bg-[#FDF6F9] border border-white/15 light:border-[#EBD9E2] text-sm text-white light:text-[#9E4263] placeholder:text-[#A1A1AA]/85 light:placeholder:text-[#6B5862]/75 focus:outline-none focus:border-[#FF2E7E] transition-colors"
           />
           <button
             type="button"
             data-search-clear
             aria-label="Limpiar búsqueda"
-            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/15 light:bg-[#EBD9E2] text-neutral-200 light:text-[#1A0B12] hover:text-white items-center justify-center text-xs cursor-pointer"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white/15 light:bg-[#EBD9E2] text-neutral-200 light:text-[#9E4263] hover:text-white items-center justify-center text-xs cursor-pointer"
           >
             ×
           </button>
@@ -169,7 +169,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
           type="button"
           data-open-cart
           aria-label="Abrir tu bolsa de compras"
-          class="relative w-11 h-11 rounded-full bg-black/40 light:bg-[#FDF6F9] border border-white/15 light:border-[#EBD9E2] text-white light:text-[#1A0B12] flex items-center justify-center shrink-0 hover:border-[#FF2E7E] active:scale-95 transition-all cursor-pointer"
+          class="relative w-11 h-11 rounded-full bg-black/40 light:bg-[#FDF6F9] border border-white/15 light:border-[#EBD9E2] text-white light:text-[#9E4263] flex items-center justify-center shrink-0 hover:border-[#FF2E7E] active:scale-95 transition-all cursor-pointer"
         >
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7Z" />
@@ -196,10 +196,10 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
             data-filter-pill={pill}
             aria-pressed={idx === 0 ? 'true' : 'false'}
             class:list={[
-              'shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium transition-all cursor-pointer',
+              'shrink-0 px-4 py-1.5 rounded-full text-sm sm:text-[15px] font-bold transition-all cursor-pointer',
               idx === 0
-                ? 'bg-white text-[#0A0A0C] light:bg-[#1A0B12] light:text-white font-semibold'
-                : 'bg-transparent text-neutral-300 light:text-[#6B5862] hover:text-white light:hover:text-[#1A0B12]',
+                ? 'bg-white text-[#0A0A0C] light:bg-[#9E4263] light:text-white'
+                : 'bg-transparent text-neutral-200 light:text-[#9E4263]/80 hover:text-white light:hover:text-[#9E4263]',
             ]}
           >
             {pill}
@@ -220,7 +220,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
         >
           <!-- Encabezado de categoría en cursiva serif grande + contador -->
           <div class="flex items-center gap-3 mb-5">
-            <h2 class="font-serif italic text-3xl sm:text-4xl text-white light:text-[#1A0B12] font-medium leading-none">
+            <h2 class="font-serif italic text-3xl sm:text-4xl text-white light:text-[#9E4263] font-medium leading-none">
               {grupo.nombre}
             </h2>
             <span class="flex-1 h-px bg-white/12 light:bg-[#EBD9E2]" aria-hidden="true" />
@@ -288,7 +288,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
                   <button
                     type="button"
                     data-open-product={prod._id}
-                    class="mt-2.5 text-left font-serif text-[17px] sm:text-lg text-white light:text-[#1A0B12] leading-snug line-clamp-1 hover:text-[#FF2E7E] transition-colors cursor-pointer"
+                    class="mt-2.5 text-left font-serif font-semibold text-[19px] sm:text-xl text-white light:text-[#9E4263] leading-snug line-clamp-1 hover:text-[#FF2E7E] transition-colors cursor-pointer"
                   >
                     {prod.nombre}
                   </button>
@@ -297,8 +297,8 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
                   <div class="mt-1 flex items-center justify-between gap-2">
                     <p
                       class:list={[
-                        'font-serif text-[17px] sm:text-lg leading-none',
-                        prod.agotado ? 'text-[#A1A1AA] line-through' : 'text-neutral-200 light:text-[#5B4852]',
+                        'font-serif font-semibold text-[19px] sm:text-xl leading-none',
+                        prod.agotado ? 'text-[#A1A1AA] line-through' : 'text-white light:text-[#7D2F4D]',
                       ]}
                     >
                       {formatPrecio(prod.precio)}
@@ -317,7 +317,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
                         'w-9 h-9 rounded-full border flex items-center justify-center text-lg leading-none transition-all',
                         prod.agotado
                           ? 'border-white/10 light:border-[#EBD9E2] bg-black/25 light:bg-white/60 text-neutral-600 cursor-not-allowed'
-                          : 'border-white/15 light:border-[#EBD9E2] bg-black/35 light:bg-white text-white light:text-[#1A0B12] hover:border-[#FF2E7E] hover:bg-[#FF2E7E] hover:text-white active:scale-90 cursor-pointer',
+                          : 'border-white/15 light:border-[#EBD9E2] bg-black/35 light:bg-white text-white light:text-[#9E4263] hover:border-[#FF2E7E] hover:bg-[#FF2E7E] hover:text-white active:scale-90 cursor-pointer',
                       ]}
                     >
                       +
@@ -366,12 +366,12 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
       class="animate-sheet-up relative w-full sm:max-w-md max-h-[86dvh] overflow-y-auto no-scrollbar rounded-t-3xl sm:rounded-3xl bg-[#141418] light:bg-white border-t sm:border border-white/12 light:border-[#8C3D63]/35 pt-3 px-5 pb-6 shadow-2xl"
     >
       <!-- Handle bar móvil + botón cerrar -->
-      <div class="w-11 h-1 rounded-full bg-white/25 light:bg-[#1A0B12]/20 mx-auto mb-3" aria-hidden="true" />
+      <div class="w-11 h-1 rounded-full bg-white/25 light:bg-[#9E4263]/20 mx-auto mb-3" aria-hidden="true" />
       <button
         type="button"
         data-close-product-modal
         aria-label="Cerrar detalle"
-        class="absolute top-3.5 right-4 z-20 w-9 h-9 rounded-full bg-[#0A0A0C]/90 light:bg-[#FDF6F9] border border-white/15 light:border-[#8C3D63]/35 text-white light:text-[#1A0B12] text-lg leading-none flex items-center justify-center hover:border-[#FF2E7E] hover:text-[#FF2E7E] transition-colors cursor-pointer"
+        class="absolute top-3.5 right-4 z-20 w-9 h-9 rounded-full bg-[#0A0A0C]/90 light:bg-[#FDF6F9] border border-white/15 light:border-[#8C3D63]/35 text-white light:text-[#9E4263] text-lg leading-none flex items-center justify-center hover:border-[#FF2E7E] hover:text-[#FF2E7E] transition-colors cursor-pointer"
       >
         ×
       </button>
@@ -424,17 +424,17 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
 
       <!-- Info del producto -->
       <div class="mt-4">
-        <p data-pm-cat class="font-display text-[11px] tracking-[0.22em] text-[#A1A1AA] light:text-[#6B5862] uppercase" />
-        <h3 data-pm-title class="font-serif text-[28px] sm:text-3xl text-white light:text-[#1A0B12] leading-tight mt-0.5" />
-        <p data-pm-price class="font-serif text-2xl text-neutral-100 light:text-[#1A0B12] mt-0.5" />
+        <p data-pm-cat class="font-display text-xs tracking-[0.22em] text-[#A1A1AA] light:text-[#8C3D63] uppercase" />
+        <h3 data-pm-title class="font-serif font-semibold text-3xl sm:text-[32px] text-white light:text-[#9E4263] leading-tight mt-0.5" />
+        <p data-pm-price class="font-serif font-semibold text-[26px] sm:text-3xl text-white light:text-[#7D2F4D] mt-0.5" />
 
         <!-- Selector circular de tallas en línea horizontal -->
         <div data-pm-sizes-wrap class="hidden mt-3.5 items-center gap-3">
-          <p class="font-display text-xs tracking-[0.18em] text-[#A1A1AA] light:text-[#6B5862] uppercase shrink-0">TALLA</p>
+          <p class="font-display text-xs tracking-[0.18em] text-[#A1A1AA] light:text-[#8C3D63] uppercase shrink-0">TALLA</p>
           <div data-pm-sizes class="flex flex-wrap items-center gap-2.5" />
         </div>
 
-        <p data-pm-desc class="mt-3 text-sm text-[#A1A1AA] light:text-[#5B4852] leading-relaxed" />
+        <p data-pm-desc class="mt-3 text-[15px] sm:text-base text-neutral-300 light:text-[#7D2F4D]/85 leading-relaxed" />
       </div>
 
       <!-- Acciones del modal -->
@@ -456,7 +456,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
           href={waDirectHref}
           target="_blank"
           rel="noopener noreferrer"
-          class="w-full h-11 rounded-full bg-[#0A0A0C] light:bg-[#FDF6F9] border border-[#25D366]/50 text-white light:text-[#1A0B12] font-medium text-sm inline-flex items-center justify-center gap-2 hover:border-[#25D366] transition-colors"
+          class="w-full h-11 rounded-full bg-[#0A0A0C] light:bg-[#FDF6F9] border border-[#25D366]/50 text-white light:text-[#9E4263] font-medium text-sm inline-flex items-center justify-center gap-2 hover:border-[#25D366] transition-colors"
         >
           <svg class="w-4 h-4 fill-[#25D366]" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.87 11.87 0 0 0 5.75 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.43Zm-8.46 18.32h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.88 9.88 0 0 1-1.51-5.24c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
@@ -548,17 +548,17 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
       data-cart-modal-sheet
       class="animate-sheet-up relative w-full sm:max-w-md max-h-[88vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-[#141418] light:bg-white border border-[#26262C] light:border-[#EBD9E2] p-5 pb-6 shadow-2xl"
     >
-      <div class="w-10 h-1 rounded-full bg-white/20 light:bg-[#1A0B12]/15 mx-auto mb-3 sm:hidden" aria-hidden="true" />
+      <div class="w-10 h-1 rounded-full bg-white/20 light:bg-[#9E4263]/15 mx-auto mb-3 sm:hidden" aria-hidden="true" />
       <button
         type="button"
         data-close-cart-modal
         aria-label="Cerrar tu bolsa"
-        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#0A0A0C]/85 light:bg-[#FDF6F9] border border-[#26262C] light:border-[#EBD9E2] text-white light:text-[#1A0B12] flex items-center justify-center hover:border-[#FF2E7E] hover:text-[#FF2E7E] transition-colors cursor-pointer"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#0A0A0C]/85 light:bg-[#FDF6F9] border border-[#26262C] light:border-[#EBD9E2] text-white light:text-[#9E4263] flex items-center justify-center hover:border-[#FF2E7E] hover:text-[#FF2E7E] transition-colors cursor-pointer"
       >
         ×
       </button>
 
-      <h2 class="font-display text-3xl tracking-[0.06em] text-white light:text-[#1A0B12] text-center pb-4">
+      <h2 class="font-display text-3xl tracking-[0.06em] text-white light:text-[#9E4263] text-center pb-4">
         TU BOLSA
       </h2>
 
@@ -590,7 +590,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
                 maxlength="60"
                 placeholder="Tu nombre o apellido *"
                 autocomplete="name"
-                class="w-full h-10 px-3 rounded-xl bg-[#16131A] light:bg-white border border-white/12 light:border-[#8C3D63]/28 text-xs text-white light:text-[#1A0B12] placeholder:text-[#A1A1AA]/65 light:placeholder:text-[#6B5862]/65 focus:outline-none focus:border-white/35 light:focus:border-[#8C3D63] transition-colors"
+                class="w-full h-10 px-3 rounded-xl bg-[#16131A] light:bg-white border border-white/12 light:border-[#8C3D63]/28 text-xs text-white light:text-[#9E4263] placeholder:text-[#A1A1AA]/65 light:placeholder:text-[#6B5862]/65 focus:outline-none focus:border-white/35 light:focus:border-[#8C3D63] transition-colors"
               />
             </div>
 
@@ -602,7 +602,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
                 data-pref-ciudad
                 maxlength="80"
                 placeholder="Ciudad o agencia, ej. Acarigua / Araure *"
-                class="w-full h-10 px-3 rounded-xl bg-[#16131A] light:bg-white border border-white/12 light:border-[#8C3D63]/28 text-xs text-white light:text-[#1A0B12] placeholder:text-[#A1A1AA]/65 light:placeholder:text-[#6B5862]/65 focus:outline-none focus:border-white/35 light:focus:border-[#8C3D63] transition-colors"
+                class="w-full h-10 px-3 rounded-xl bg-[#16131A] light:bg-white border border-white/12 light:border-[#8C3D63]/28 text-xs text-white light:text-[#9E4263] placeholder:text-[#A1A1AA]/65 light:placeholder:text-[#6B5862]/65 focus:outline-none focus:border-white/35 light:focus:border-[#8C3D63] transition-colors"
               />
             </div>
           </div>
@@ -615,7 +615,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
               <select
                 id="cart-pref-entrega"
                 data-pref-entrega
-                class="w-full h-10 px-3 rounded-xl bg-[#16131A] light:bg-white border border-white/12 light:border-[#8C3D63]/28 text-xs text-white light:text-[#1A0B12] focus:outline-none focus:border-white/35 light:focus:border-[#8C3D63] transition-colors cursor-pointer"
+                class="w-full h-10 px-3 rounded-xl bg-[#16131A] light:bg-white border border-white/12 light:border-[#8C3D63]/28 text-xs text-white light:text-[#9E4263] focus:outline-none focus:border-white/35 light:focus:border-[#8C3D63] transition-colors cursor-pointer"
               >
                 <option value="Entrega personal en Acarigua (Portuguesa)">Entrega personal en Acarigua (Portuguesa)</option>
                 <option value="Entrega personal en Araure (Portuguesa)">Entrega personal en Araure (Portuguesa)</option>
@@ -631,7 +631,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
               <select
                 id="cart-pref-pago"
                 data-pref-pago
-                class="w-full h-10 px-3 rounded-xl bg-[#16131A] light:bg-white border border-white/12 light:border-[#8C3D63]/28 text-xs text-white light:text-[#1A0B12] focus:outline-none focus:border-white/35 light:focus:border-[#8C3D63] transition-colors cursor-pointer"
+                class="w-full h-10 px-3 rounded-xl bg-[#16131A] light:bg-white border border-white/12 light:border-[#8C3D63]/28 text-xs text-white light:text-[#9E4263] focus:outline-none focus:border-white/35 light:focus:border-[#8C3D63] transition-colors cursor-pointer"
               >
                 <option value="Pago Móvil">Pago Móvil</option>
                 <option value="Binance (USDT)">Binance (USDT)</option>
@@ -655,7 +655,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
       <div data-cart-footer class="hidden pt-3.5 mt-3.5 border-t border-[#26262C] light:border-[#EBD9E2] space-y-3">
         <div class="flex items-baseline justify-between">
           <span class="text-xs uppercase tracking-[0.22em] text-[#A1A1AA] light:text-[#6B5862] font-semibold">SUBTOTAL ESTIMADO</span>
-          <span data-cart-total class="font-serif text-3xl text-white light:text-[#1A0B12] font-semibold tabular-nums">0$</span>
+          <span data-cart-total class="font-serif text-3xl text-white light:text-[#9E4263] font-semibold tabular-nums">0$</span>
         </div>
 
         <button
@@ -741,12 +741,11 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
       pill.setAttribute('aria-pressed', isAct ? 'true' : 'false');
       pill.classList.toggle('bg-white', isAct);
       pill.classList.toggle('text-[#0A0A0C]', isAct);
-      pill.classList.toggle('light:bg-[#1A0B12]', isAct);
+      pill.classList.toggle('light:bg-[#9E4263]', isAct);
       pill.classList.toggle('light:text-white', isAct);
-      pill.classList.toggle('font-semibold', isAct);
       pill.classList.toggle('bg-transparent', !isAct);
-      pill.classList.toggle('text-neutral-300', !isAct);
-      pill.classList.toggle('light:text-[#6B5862]', !isAct);
+      pill.classList.toggle('text-neutral-200', !isAct);
+      pill.classList.toggle('light:text-[#9E4263]/80', !isAct);
     });
   };
 
@@ -943,11 +942,11 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
         row.innerHTML = `
           <img src="${entry.imagenUrl}" alt="${entry.nombre}" class="w-13 h-16 object-cover arch-frame border border-[#26262C] light:border-[#EBD9E2] bg-[#0A0A0C] light:bg-[#FDF6F9] shrink-0" />
           <div class="flex-1 min-w-0">
-            <p class="font-serif text-lg text-white light:text-[#1A0B12] leading-tight truncate">${entry.nombre}</p>
+            <p class="font-serif text-lg text-white light:text-[#9E4263] leading-tight truncate">${entry.nombre}</p>
             ${entry.talla ? `<p class="text-[11px] text-[#A1A1AA] light:text-[#6B5862] mt-0.5">Talla ${entry.talla}</p>` : ''}
             <p class="font-serif text-base text-neutral-300 light:text-[#5B4852] mt-0.5">${formatPrecio(entry.precio)}</p>
           </div>
-          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#0A0A0C] light:bg-[#FDF6F9] border border-[#26262C] light:border-[#EBD9E2] text-white light:text-[#1A0B12] shrink-0">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-[#0A0A0C] light:bg-[#FDF6F9] border border-[#26262C] light:border-[#EBD9E2] text-white light:text-[#9E4263] shrink-0">
             <button type="button" data-cart-dec="${idx}" aria-label="Quitar uno" class="w-5 h-5 flex items-center justify-center text-neutral-300 light:text-[#5B4852] hover:text-[#FF2E7E] cursor-pointer">−</button>
             <span class="text-sm font-medium tabular-nums min-w-[14px] text-center">${entry.qty}</span>
             <button type="button" data-cart-inc="${idx}" aria-label="Sumar uno" class="w-5 h-5 flex items-center justify-center text-neutral-300 light:text-[#5B4852] hover:text-[#FF2E7E] cursor-pointer">+</button>
@@ -1202,8 +1201,8 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
         const isSel = size === modalSelectedSize;
         btn.className = `w-10 h-10 rounded-full text-xs font-bold border-2 transition-all cursor-pointer flex items-center justify-center ${
           isSel
-            ? 'bg-white text-[#0A0A0C] border-white light:bg-[#1A0B12] light:text-white light:border-[#1A0B12]'
-            : 'bg-transparent text-white border-white/80 hover:border-[#FF2E7E] light:text-[#1A0B12] light:border-[#8C3D63]/65'
+            ? 'bg-white text-[#0A0A0C] border-white light:bg-[#9E4263] light:text-white light:border-[#9E4263]'
+            : 'bg-transparent text-white border-white/80 hover:border-[#FF2E7E] light:text-[#9E4263] light:border-[#8C3D63]/65'
         }`;
         btn.addEventListener('click', () => {
           modalSelectedSize = size;
@@ -1211,8 +1210,8 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
             const act = child.textContent === size;
             child.className = `w-10 h-10 rounded-full text-xs font-bold border-2 transition-all cursor-pointer flex items-center justify-center ${
               act
-                ? 'bg-white text-[#0A0A0C] border-white light:bg-[#1A0B12] light:text-white light:border-[#1A0B12]'
-                : 'bg-transparent text-white border-white/80 hover:border-[#FF2E7E] light:text-[#1A0B12] light:border-[#8C3D63]/65'
+                ? 'bg-white text-[#0A0A0C] border-white light:bg-[#9E4263] light:text-white light:border-[#9E4263]'
+                : 'bg-transparent text-white border-white/80 hover:border-[#FF2E7E] light:text-[#9E4263] light:border-[#8C3D63]/65'
             }`;
           });
           updateModalWaLink();

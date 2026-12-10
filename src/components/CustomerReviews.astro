@@ -24,7 +24,7 @@ const HEART_SLOTS = [1, 2, 3, 4, 5];
   <!-- Encabezado con el mismo estilo tipográfico que COLECCIONES / REDES / INFORMACIÓN -->
   <div class="flex items-center gap-4 mb-5">
     <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
-    <h2 class="font-display text-xs tracking-widest sm:tracking-[0.26em] text-white/90 light:text-[#1A0B12]/80 uppercase text-center">
+    <h2 class="font-display text-xs tracking-widest sm:tracking-[0.26em] text-white/90 light:text-[#9E4263]/80 uppercase text-center">
       RESEÑAS DE CLIENTES
     </h2>
     <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
@@ -68,7 +68,7 @@ const HEART_SLOTS = [1, 2, 3, 4, 5];
             )}
 
             <div class="p-3.5 sm:p-4 flex-1 flex flex-col items-center justify-center text-center gap-2">
-              <h3 class="font-serif font-bold text-[17px] sm:text-lg text-[#FAF2F6] light:text-[#1A0B12] leading-snug break-words">
+              <h3 class="font-serif font-bold text-[17px] sm:text-lg text-[#FAF2F6] light:text-[#9E4263] leading-snug break-words">
                 {item.titulo}
               </h3>
 
@@ -110,7 +110,7 @@ const HEART_SLOTS = [1, 2, 3, 4, 5];
     <button
       type="button"
       data-open-review-modal
-      class="px-4 py-2 rounded-full bg-black/35 light:bg-white border border-white/15 light:border-[#8C3D63]/35 text-xs sm:text-[13px] text-neutral-200 light:text-[#1A0B12] hover:border-[#C86B8B] hover:text-white light:hover:border-[#8C3D63] light:hover:text-[#8C3D63] active:scale-95 transition-all cursor-pointer"
+      class="px-4 py-2 rounded-full bg-black/35 light:bg-white border border-white/15 light:border-[#8C3D63]/35 text-xs sm:text-[13px] text-neutral-200 light:text-[#9E4263] hover:border-[#C86B8B] hover:text-white light:hover:border-[#8C3D63] light:hover:text-[#8C3D63] active:scale-95 transition-all cursor-pointer"
     >
       + Dejar mi reseña
     </button>
@@ -126,7 +126,7 @@ const HEART_SLOTS = [1, 2, 3, 4, 5];
         type="button"
         data-reviews-prev
         aria-label="Desplazar reseñas a la izquierda"
-        class="w-9 h-9 rounded-full bg-black/35 light:bg-white border border-white/15 light:border-[#8C3D63]/35 text-neutral-200 light:text-[#1A0B12] hover:border-[#C86B8B] hover:text-white light:hover:border-[#8C3D63] light:hover:text-[#8C3D63] active:scale-95 transition-all flex items-center justify-center text-sm cursor-pointer"
+        class="w-9 h-9 rounded-full bg-black/35 light:bg-white border border-white/15 light:border-[#8C3D63]/35 text-neutral-200 light:text-[#9E4263] hover:border-[#C86B8B] hover:text-white light:hover:border-[#8C3D63] light:hover:text-[#8C3D63] active:scale-95 transition-all flex items-center justify-center text-sm cursor-pointer"
       >
         ←
       </button>
@@ -134,7 +134,7 @@ const HEART_SLOTS = [1, 2, 3, 4, 5];
         type="button"
         data-reviews-next
         aria-label="Desplazar reseñas a la derecha"
-        class="w-9 h-9 rounded-full bg-black/35 light:bg-white border border-white/15 light:border-[#8C3D63]/35 text-neutral-200 light:text-[#1A0B12] hover:border-[#C86B8B] hover:text-white light:hover:border-[#8C3D63] light:hover:text-[#8C3D63] active:scale-95 transition-all flex items-center justify-center text-sm cursor-pointer"
+        class="w-9 h-9 rounded-full bg-black/35 light:bg-white border border-white/15 light:border-[#8C3D63]/35 text-neutral-200 light:text-[#9E4263] hover:border-[#C86B8B] hover:text-white light:hover:border-[#8C3D63] light:hover:text-[#8C3D63] active:scale-95 transition-all flex items-center justify-center text-sm cursor-pointer"
       >
         →
       </button>
@@ -154,13 +154,13 @@ const HEART_SLOTS = [1, 2, 3, 4, 5];
     data-review-modal-sheet
     class="animate-sheet-up relative w-full sm:max-w-md max-h-[88dvh] overflow-y-auto no-scrollbar rounded-t-3xl sm:rounded-3xl bg-[#160B11] light:bg-white border-t sm:border border-white/12 light:border-[#8C3D63]/30 pt-3 px-5 pb-6 shadow-2xl"
   >
-    <div class="w-10 h-1 rounded-full bg-white/20 light:bg-[#1A0B12]/15 mx-auto mb-3 sm:hidden" aria-hidden="true" />
+    <div class="w-10 h-1 rounded-full bg-white/20 light:bg-[#9E4263]/15 mx-auto mb-3 sm:hidden" aria-hidden="true" />
 
     <button
       type="button"
       data-close-review-modal
       aria-label="Cerrar formulario de reseña"
-      class="absolute top-3.5 right-4 w-9 h-9 rounded-full bg-black/45 light:bg-[#FDF6F9] border border-white/15 light:border-[#8C3D63]/30 text-white light:text-[#1A0B12] text-lg leading-none flex items-center justify-center hover:border-[#C86B8B] hover:text-[#C86B8B] transition-colors cursor-pointer"
+      class="absolute top-3.5 right-4 w-9 h-9 rounded-full bg-black/45 light:bg-[#FDF6F9] border border-white/15 light:border-[#8C3D63]/30 text-white light:text-[#9E4263] text-lg leading-none flex items-center justify-center hover:border-[#C86B8B] hover:text-[#C86B8B] transition-colors cursor-pointer"
     >
       ×
     </button>
@@ -171,7 +171,7 @@ const HEART_SLOTS = [1, 2, 3, 4, 5];
       </p>
       <h3
         id="review-modal-title"
-        class="font-serif text-2xl sm:text-[28px] text-[#FAF2F6] light:text-[#1A0B12] leading-tight mt-0.5"
+        class="font-serif text-2xl sm:text-[28px] text-[#FAF2F6] light:text-[#9E4263] leading-tight mt-0.5"
       >
         Dejar mi reseña
       </h3>
@@ -234,7 +234,7 @@ const HEART_SLOTS = [1, 2, 3, 4, 5];
           minlength="2"
           maxlength="25"
           placeholder="Me encantó todo"
-          class="w-full h-11 px-3.5 rounded-xl bg-black/35 light:bg-[#FDF6F9] border border-white/12 light:border-[#8C3D63]/28 text-sm text-[#FAF2F6] light:text-[#1A0B12] placeholder:text-white/30 light:placeholder:text-[#6B5862]/60 focus:outline-none focus:border-[#C86B8B] light:focus:border-[#8C3D63] transition-colors"
+          class="w-full h-11 px-3.5 rounded-xl bg-black/35 light:bg-[#FDF6F9] border border-white/12 light:border-[#8C3D63]/28 text-sm text-[#FAF2F6] light:text-[#9E4263] placeholder:text-white/30 light:placeholder:text-[#6B5862]/60 focus:outline-none focus:border-[#C86B8B] light:focus:border-[#8C3D63] transition-colors"
         />
       </div>
 
@@ -256,7 +256,7 @@ const HEART_SLOTS = [1, 2, 3, 4, 5];
           maxlength="60"
           rows="2"
           placeholder="Me encantó todo, la atención todo que ver"
-          class="w-full px-3.5 py-2.5 rounded-xl bg-black/35 light:bg-[#FDF6F9] border border-white/12 light:border-[#8C3D63]/28 text-sm text-[#FAF2F6] light:text-[#1A0B12] placeholder:text-white/30 light:placeholder:text-[#6B5862]/60 focus:outline-none focus:border-[#C86B8B] light:focus:border-[#8C3D63] transition-colors resize-none"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-black/35 light:bg-[#FDF6F9] border border-white/12 light:border-[#8C3D63]/28 text-sm text-[#FAF2F6] light:text-[#9E4263] placeholder:text-white/30 light:placeholder:text-[#6B5862]/60 focus:outline-none focus:border-[#C86B8B] light:focus:border-[#8C3D63] transition-colors resize-none"
         />
       </div>
 
@@ -272,7 +272,7 @@ const HEART_SLOTS = [1, 2, 3, 4, 5];
         <div class="flex items-center gap-3">
           <label
             for="review-imagen"
-            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/35 light:bg-[#FDF6F9] border border-white/15 light:border-[#8C3D63]/30 text-xs text-neutral-200 light:text-[#1A0B12] hover:border-[#C86B8B] light:hover:border-[#8C3D63] transition-colors cursor-pointer"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-black/35 light:bg-[#FDF6F9] border border-white/15 light:border-[#8C3D63]/30 text-xs text-neutral-200 light:text-[#9E4263] hover:border-[#C86B8B] light:hover:border-[#8C3D63] transition-colors cursor-pointer"
           >
             <span>Subir foto</span>
           </label>
@@ -410,7 +410,7 @@ const HEART_SLOTS = [1, 2, 3, 4, 5];
       'text-[#FAF2F6]',
       'light:bg-[#FDF2F7]',
       'light:border-[#8C3D63]/35',
-      'light:text-[#1A0B12]'
+      'light:text-[#9E4263]'
     );
     if (type === 'error') {
       feedbackEl.classList.add(
@@ -428,7 +428,7 @@ const HEART_SLOTS = [1, 2, 3, 4, 5];
         'text-[#FAF2F6]',
         'light:bg-[#FDF2F7]',
         'light:border-[#8C3D63]/35',
-        'light:text-[#1A0B12]'
+        'light:text-[#9E4263]'
       );
     }
   };
@@ -534,7 +534,7 @@ const HEART_SLOTS = [1, 2, 3, 4, 5];
 
     const h3 = document.createElement('h3');
     h3.className =
-      'font-serif font-bold text-[17px] sm:text-lg text-[#FAF2F6] light:text-[#1A0B12] leading-snug break-words';
+      'font-serif font-bold text-[17px] sm:text-lg text-[#FAF2F6] light:text-[#9E4263] leading-snug break-words';
     h3.textContent = item.titulo;
 
     const p = document.createElement('p');

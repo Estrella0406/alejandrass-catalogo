@@ -80,7 +80,7 @@ const previewThumbs = productos.slice(0, 3);
 
       <!-- Texto CTA -->
       <div class="flex-1 min-w-0">
-        <p class="font-display text-xl sm:text-2xl tracking-[0.05em] text-white light:text-[#1A0B12] leading-none">
+        <p class="font-display text-xl sm:text-2xl tracking-[0.05em] text-white light:text-[#9E4263] leading-none">
           VER CATÁLOGO
         </p>
         <p class="text-xs sm:text-[13px] text-[#A1A1AA] light:text-[#6B5862] mt-1.5 leading-snug">
@@ -100,7 +100,7 @@ const previewThumbs = productos.slice(0, 3);
     <section id="lo-nuevo" aria-label="Lo nuevo" class="w-full scroll-mt-20 pt-7 border-t border-white/12 light:border-[#8C3D63]/25 reveal reveal-up">
       <div class="flex items-center gap-4 mb-5">
         <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
-        <h2 class="font-display text-xs tracking-[0.26em] text-white/90 light:text-[#1A0B12]/80 uppercase">
+        <h2 class="font-display text-xs tracking-[0.26em] text-white/90 light:text-[#9E4263]/80 uppercase">
           LO NUEVO
         </h2>
         <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
@@ -128,10 +128,10 @@ const previewThumbs = productos.slice(0, 3);
               )}
             </div>
 
-            <h3 class="mt-2.5 font-serif text-[16px] text-white light:text-[#1A0B12] leading-tight truncate group-hover:text-[#FF2E7E] transition-colors">
+            <h3 class="mt-2.5 font-serif font-semibold text-[18px] sm:text-[19px] text-white light:text-[#9E4263] leading-tight truncate group-hover:text-[#FF2E7E] transition-colors">
               {item.nombre}
             </h3>
-            <p class="font-serif text-[15px] text-neutral-300 light:text-[#6B5862] leading-tight mt-0.5">
+            <p class="font-serif font-semibold text-[17px] sm:text-[18px] text-neutral-200 light:text-[#7D2F4D] leading-tight mt-0.5">
               {formatPrecio(item.precio)}
             </p>
           </a>
@@ -143,7 +143,7 @@ const previewThumbs = productos.slice(0, 3);
     <section id="colecciones" aria-label="Colecciones" class="w-full scroll-mt-20 pt-7 border-t border-white/12 light:border-[#8C3D63]/25 reveal reveal-up">
       <div class="flex items-center gap-4 mb-5">
         <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
-        <h2 class="font-display text-xs tracking-[0.26em] text-white/90 light:text-[#1A0B12]/80 uppercase">
+        <h2 class="font-display text-xs tracking-[0.26em] text-white/90 light:text-[#9E4263]/80 uppercase">
           COLECCIONES
         </h2>
         <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
@@ -153,7 +153,7 @@ const previewThumbs = productos.slice(0, 3);
         {categorias.map((cat) => (
           <a
             href={`/catalogo?categoria=${encodeURIComponent(cat)}`}
-            class="px-4 py-2 rounded-full bg-black/35 light:bg-white border border-white/12 light:border-[#EBD9E2] text-xs sm:text-[13px] text-neutral-200 light:text-[#1A0B12] hover:border-[#FF2E7E] hover:text-white light:hover:text-[#FF2E7E] active:scale-95 transition-all"
+            class="px-4 py-2 rounded-full bg-black/35 light:bg-white border border-white/12 light:border-[#EBD9E2] text-xs sm:text-[13px] text-neutral-200 light:text-[#9E4263] hover:border-[#FF2E7E] hover:text-white light:hover:text-[#FF2E7E] active:scale-95 transition-all"
           >
             {cat}
           </a>

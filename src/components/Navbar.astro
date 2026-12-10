@@ -22,7 +22,7 @@ const navLinks = [
       {navLinks.map((link) => (
         <a
           href={link.href}
-          class="px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-neutral-200 light:text-[#2D1722] rounded-full hover:bg-[#FF2E7E] hover:text-white transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2E7E]"
+          class="px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-neutral-200 light:text-[#9E4263] rounded-full hover:bg-[#FF2E7E] hover:text-white transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2E7E]"
         >
           {link.label}
         </a>
@@ -36,7 +36,7 @@ const navLinks = [
       aria-expanded="false"
       aria-controls="mobile-nav-drawer"
       aria-label="Abrir menú de navegación"
-      class="md:hidden relative w-10 h-10 -ml-2 inline-flex items-center justify-center text-white light:text-[#1A0B12] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2E7E] rounded-sm"
+      class="md:hidden relative w-10 h-10 -ml-2 inline-flex items-center justify-center text-white light:text-[#9E4263] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2E7E] rounded-sm"
     >
       <span class="relative w-5 h-4 flex flex-col justify-between" aria-hidden="true">
         <span class="block w-5 h-[1.8px] bg-current rounded-full" />
@@ -51,20 +51,20 @@ const navLinks = [
       class="md:hidden inline-flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2E7E] rounded-sm"
     >
       <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <circle cx="32" cy="27" r="20" class="fill-white light:fill-[#1A0B12] transition-colors" />
-        <rect x="20" y="39" width="24" height="12" rx="4" class="fill-white light:fill-[#1A0B12] transition-colors" />
-        <rect x="25.5" y="44" width="2.6" height="7.5" class="fill-[#13080E] light:fill-[#ff94b8]" />
-        <rect x="30.7" y="44" width="2.6" height="7.5" class="fill-[#13080E] light:fill-[#ff94b8]" />
-        <rect x="35.9" y="44" width="2.6" height="7.5" class="fill-[#13080E] light:fill-[#ff94b8]" />
+        <circle cx="32" cy="27" r="20" class="fill-white light:fill-[#9E4263] transition-colors" />
+        <rect x="20" y="39" width="24" height="12" rx="4" class="fill-white light:fill-[#9E4263] transition-colors" />
+        <rect x="25.5" y="44" width="2.6" height="7.5" class="fill-[#13080E] light:fill-[#FDF2F7]" />
+        <rect x="30.7" y="44" width="2.6" height="7.5" class="fill-[#13080E] light:fill-[#FDF2F7]" />
+        <rect x="35.9" y="44" width="2.6" height="7.5" class="fill-[#13080E] light:fill-[#FDF2F7]" />
         <path
           d="M23.5 23.2c-1.5-2.6-5.2-2.2-6.1.6-.8 2.4.7 5 6.1 8.4 5.4-3.4 6.9-6 6.1-8.4-.9-2.8-4.6-3.2-6.1-.6Z"
-          class="fill-[#FF2E7E] light:fill-[#ff94b8]"
+          class="fill-[#FF2E7E] light:fill-[#FFD6E6]"
         />
         <path
           d="M40.5 23.2c-1.5-2.6-5.2-2.2-6.1.6-.8 2.4.7 5 6.1 8.4 5.4-3.4 6.9-6 6.1-8.4-.9-2.8-4.6-3.2-6.1-.6Z"
-          class="fill-[#FF2E7E] light:fill-[#ff94b8]"
+          class="fill-[#FF2E7E] light:fill-[#FFD6E6]"
         />
-        <path d="M32 33.5 29.3 38h5.4L32 33.5Z" class="fill-[#13080E] light:fill-[#ff94b8]" />
+        <path d="M32 33.5 29.3 38h5.4L32 33.5Z" class="fill-[#13080E] light:fill-[#FDF2F7]" />
       </svg>
     </a>
   </div>
@@ -88,17 +88,17 @@ const navLinks = [
   <div class="flex items-center justify-between px-5 pt-5 pb-4">
     <div class="inline-flex items-center gap-2.5">
       <svg class="w-6 h-6 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <circle cx="32" cy="27" r="20" class="fill-white light:fill-[#1A0B12]" />
-        <rect x="20" y="39" width="24" height="12" rx="4" class="fill-white light:fill-[#1A0B12]" />
-        <rect x="25.5" y="44" width="2.6" height="7.5" class="fill-[#13080E] light:fill-[#ff94b8]" />
-        <rect x="30.7" y="44" width="2.6" height="7.5" class="fill-[#13080E] light:fill-[#ff94b8]" />
-        <rect x="35.9" y="44" width="2.6" height="7.5" class="fill-[#13080E] light:fill-[#ff94b8]" />
-        <path d="M23.5 23.2c-1.5-2.6-5.2-2.2-6.1.6-.8 2.4.7 5 6.1 8.4 5.4-3.4 6.9-6 6.1-8.4-.9-2.8-4.6-3.2-6.1-.6Z" class="fill-[#FF2E7E] light:fill-[#ff94b8]" />
-        <path d="M40.5 23.2c-1.5-2.6-5.2-2.2-6.1.6-.8 2.4.7 5 6.1 8.4 5.4-3.4 6.9-6 6.1-8.4-.9-2.8-4.6-3.2-6.1-.6Z" class="fill-[#FF2E7E] light:fill-[#ff94b8]" />
-        <path d="M32 33.5 29.3 38h5.4L32 33.5Z" class="fill-[#13080E] light:fill-[#ff94b8]" />
+        <circle cx="32" cy="27" r="20" class="fill-white light:fill-[#9E4263]" />
+        <rect x="20" y="39" width="24" height="12" rx="4" class="fill-white light:fill-[#9E4263]" />
+        <rect x="25.5" y="44" width="2.6" height="7.5" class="fill-[#13080E] light:fill-[#FDF2F7]" />
+        <rect x="30.7" y="44" width="2.6" height="7.5" class="fill-[#13080E] light:fill-[#FDF2F7]" />
+        <rect x="35.9" y="44" width="2.6" height="7.5" class="fill-[#13080E] light:fill-[#FDF2F7]" />
+        <path d="M23.5 23.2c-1.5-2.6-5.2-2.2-6.1.6-.8 2.4.7 5 6.1 8.4 5.4-3.4 6.9-6 6.1-8.4-.9-2.8-4.6-3.2-6.1-.6Z" class="fill-[#FF2E7E] light:fill-[#FFD6E6]" />
+        <path d="M40.5 23.2c-1.5-2.6-5.2-2.2-6.1.6-.8 2.4.7 5 6.1 8.4 5.4-3.4 6.9-6 6.1-8.4-.9-2.8-4.6-3.2-6.1-.6Z" class="fill-[#FF2E7E] light:fill-[#FFD6E6]" />
+        <path d="M32 33.5 29.3 38h5.4L32 33.5Z" class="fill-[#13080E] light:fill-[#FDF2F7]" />
       </svg>
       <div>
-        <p class="font-display text-sm tracking-[0.08em] text-white light:text-[#1A0B12] leading-none">
+        <p class="font-display text-sm tracking-[0.08em] text-white light:text-[#9E4263] leading-none">
           ALEJANDRA'S
         </p>
         <p class="font-display text-[9px] tracking-[0.32em] text-[#FF2E7E] light:text-[#ff94b8] mt-0.5">
@@ -111,7 +111,7 @@ const navLinks = [
       type="button"
       data-mobile-menu-close
       aria-label="Cerrar menú"
-      class="w-9 h-9 rounded-full border border-white/15 light:border-[#E5C5D6] text-white light:text-[#1A0B12] flex items-center justify-center hover:border-[#FF2E7E] hover:text-[#FF2E7E] active:scale-90 transition-all cursor-pointer"
+      class="w-9 h-9 rounded-full border border-white/15 light:border-[#E5C5D6] text-white light:text-[#9E4263] flex items-center justify-center hover:border-[#FF2E7E] hover:text-[#FF2E7E] active:scale-90 transition-all cursor-pointer"
     >
       ×
     </button>
@@ -137,7 +137,7 @@ const navLinks = [
         style={`transition-delay: ${60 + idx * 45}ms;`}
         class="group flex items-center justify-between py-3.5 border-b border-white/12 light:border-[#8C3D63]/25 opacity-0 -translate-x-4 transition-[opacity,transform,color] duration-300 ease-out"
       >
-        <span class="font-serif italic text-2xl text-white/95 light:text-[#1A0B12] group-active:text-[#FF2E7E] group-hover:text-[#FF2E7E] light:group-active:text-[#ff94b8] light:group-hover:text-[#ff94b8] transition-colors">
+        <span class="font-serif italic text-2xl text-white/95 light:text-[#9E4263] group-active:text-[#FF2E7E] group-hover:text-[#FF2E7E] light:group-active:text-[#ff94b8] light:group-hover:text-[#ff94b8] transition-colors">
           {link.label}
         </span>
         <span class="text-xs text-[#FF2E7E] light:text-[#ff94b8] opacity-85 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" aria-hidden="true">
@@ -149,7 +149,7 @@ const navLinks = [
 
   <!-- Pie del drawer -->
   <div class="px-6 py-5 border-t border-white/10 light:border-[#E5C5D6] text-xs text-[#A1A1AA] light:text-[#6B4659] space-y-1">
-    <p class="text-white/90 light:text-[#1A0B12] font-medium">{BRAND.handle}</p>
+    <p class="text-white/90 light:text-[#9E4263] font-medium">{BRAND.handle}</p>
     <p>{BRAND.location}</p>
   </div>
 </aside>
