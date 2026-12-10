@@ -577,11 +577,11 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
         </p>
       </div>
 
-      <!-- Contenido: en PC 2 columnas (productos con scroll a la izquierda + preferencias a la derecha); en móvil lista con altura controlada para que el formulario siempre se asome -->
-      <div data-cart-body class="hidden flex-1 overflow-y-auto md:overflow-hidden no-scrollbar grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 items-start">
+      <!-- Contenido: en móvil scroll vertical continuo (productos + formulario); en PC 2 columnas (productos con scroll a la izquierda + preferencias a la derecha) -->
+      <div data-cart-body class="hidden flex-1 min-h-0 overflow-y-auto md:overflow-hidden no-scrollbar flex flex-col gap-4 md:grid md:grid-cols-2 md:gap-5 md:items-start">
         <div
           data-cart-list
-          class="max-h-[30dvh] md:max-h-[46vh] overflow-y-auto no-scrollbar divide-y divide-[#26262C]/70 light:divide-[#EBD9E2] pr-1"
+          class="shrink-0 md:max-h-[46vh] md:overflow-y-auto no-scrollbar divide-y divide-[#26262C]/70 light:divide-[#EBD9E2] md:pr-1"
         />
 
         <!-- Bloque compacto: Preferencias de entrega y pago -->
