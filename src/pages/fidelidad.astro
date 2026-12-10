@@ -23,7 +23,7 @@ const waDirectHref = buildGeneralWhatsAppUrl();
       <!-- Columna izquierda: Encabezado + Buscador + Nota -->
       <div
         data-loyalty-left
-        class="w-full flex flex-col items-center text-center"
+        class="w-full flex flex-col items-center text-center lg:pt-4"
       >
         <div class="w-full mb-7">
           <div class="flex items-center gap-4 mb-4">
@@ -276,7 +276,7 @@ const waDirectHref = buildGeneralWhatsAppUrl();
     layoutWrap.classList.toggle('grid', hasCard);
     layoutWrap.classList.toggle('grid-cols-1', hasCard);
     layoutWrap.classList.toggle('lg:grid-cols-[minmax(0,420px)_minmax(0,520px)]', hasCard);
-    layoutWrap.classList.toggle('lg:items-center', hasCard);
+    layoutWrap.classList.toggle('lg:items-start', hasCard);
     layoutWrap.classList.toggle('lg:justify-center', hasCard);
     layoutWrap.classList.toggle('lg:gap-12', hasCard);
   };
