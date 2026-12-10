@@ -3,12 +3,14 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import BrandLogo from '../components/BrandLogo.astro';
 import StoreFooter from '../components/StoreFooter.astro';
+import CustomerReviews from '../components/CustomerReviews.astro';
 import { BRAND } from '../config/brand.js';
-import { getCategorias, getProductos } from '../lib/sanity.js';
+import { getCategorias, getProductos, getResenas } from '../lib/sanity.js';
 import { buildGeneralWhatsAppUrl, formatPrecio } from '../lib/whatsapp.js';
 
 const productos = await getProductos();
 const categorias = await getCategorias();
+const resenas = await getResenas();
 const waDirectHref = buildGeneralWhatsAppUrl();
 
 // Agrupar productos por categoría respetando el orden de `categorias`
@@ -348,6 +350,11 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
         Escribir por WhatsApp
       </a>
     </div>
+
+    <!-- Reseñas de Clientes al final del catálogo -->
+    <div class="mt-14">
+      <CustomerReviews resenas={resenas} />
+    </div>
   </main>
 
   <!-- Bloque Footer full-width (Redes + Información + Cruces) -->
@@ -546,7 +553,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
   >
     <div
       data-cart-modal-sheet
-      class="animate-sheet-up relative w-full sm:max-w-md max-h-[88vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-[#141418] light:bg-white border border-[#26262C] light:border-[#EBD9E2] p-5 pb-6 shadow-2xl"
+      class="animate-sheet-up relative w-full sm:max-w-lg md:max-w-3xl max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-[#141418] light:bg-white border border-[#26262C] light:border-[#EBD9E2] p-5 pb-6 shadow-2xl"
     >
       <div class="w-10 h-1 rounded-full bg-white/20 light:bg-[#9E4263]/15 mx-auto mb-3 sm:hidden" aria-hidden="true" />
       <button
@@ -570,12 +577,15 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
         </p>
       </div>
 
-      <!-- Contenido desplazable: lista de artículos + preferencias de entrega y pago -->
-      <div data-cart-body class="hidden flex-1 overflow-y-auto no-scrollbar pr-0.5 space-y-4">
-        <div data-cart-list class="divide-y divide-[#26262C]/70 light:divide-[#EBD9E2]" />
+      <!-- Contenido: en PC 2 columnas (productos con scroll a la izquierda + preferencias a la derecha); en móvil lista con altura controlada para que el formulario siempre se asome -->
+      <div data-cart-body class="hidden flex-1 overflow-y-auto md:overflow-hidden no-scrollbar grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 items-start">
+        <div
+          data-cart-list
+          class="max-h-[30dvh] md:max-h-[46vh] overflow-y-auto no-scrollbar divide-y divide-[#26262C]/70 light:divide-[#EBD9E2] pr-1"
+        />
 
         <!-- Bloque compacto: Preferencias de entrega y pago -->
-        <div class="rounded-2xl bg-[#0D0B0F] light:bg-[#FDF6F9] border border-white/10 light:border-[#8C3D63]/22 p-3.5 space-y-3">
+        <div class="rounded-2xl bg-[#0D0B0F] light:bg-[#FDF6F9] border border-white/10 light:border-[#8C3D63]/22 p-3.5 sm:p-4 space-y-3">
           <p class="text-[10px] uppercase tracking-[0.22em] text-[#A1A1AA] light:text-[#6B5862] font-semibold">
             Preferencias de entrega y pago
           </p>
