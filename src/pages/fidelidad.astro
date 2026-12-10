@@ -1,0 +1,684 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import StoreFooter from '../components/StoreFooter.astro';
+import { BRAND } from '../config/brand.js';
+import { buildGeneralWhatsAppUrl } from '../lib/whatsapp.js';
+
+const waDirectHref = buildGeneralWhatsAppUrl();
+---
+
+<Layout
+  title={`Tarjeta de Fidelidad · ${BRAND.name}`}
+  description="Consulta tus sellos acumulados y descuentos exclusivos en ALEJANDRA'S FASHION STORE."
+>
+  <Navbar />
+
+  <main class="flex-1 w-full max-w-2xl mx-auto px-4 md:px-8 pt-10 md:pt-14 pb-16 flex flex-col items-center">
+    <!-- Encabezado editorial -->
+    <div class="w-full text-center mb-8">
+      <div class="flex items-center gap-4 mb-4">
+        <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
+        <p class="font-display text-xs tracking-[0.26em] text-white/90 light:text-[#1A0B12]/80 uppercase">
+          TARJETA DE FIDELIDAD
+        </p>
+        <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-4xl text-[#FAF2F6] light:text-[#1A0B12] leading-tight">
+        Consulta tus sellos
+      </h1>
+      <p class="mt-2 text-xs sm:text-sm text-[#B8AEB3] light:text-[#5B4852] max-w-md mx-auto leading-relaxed">
+        Ingresa tu código único para ver tu progreso en tiempo real y los descuentos disponibles en tu pase VIP.
+      </p>
+    </div>
+
+    <!-- Buscador minimalista de código -->
+    <form
+      data-loyalty-form
+      class="w-full max-w-md flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 mb-6"
+      novalidate
+    >
+      <label for="loyalty-code-input" class="sr-only">Código único de tarjeta</label>
+      <input
+        id="loyalty-code-input"
+        data-loyalty-input
+        type="text"
+        maxlength="24"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Ej: ALE-849"
+        class="flex-1 h-12 px-4 rounded-full bg-black/40 light:bg-white border border-white/15 light:border-[#8C3D63]/35 text-sm font-mono uppercase tracking-[0.16em] text-[#FAF2F6] light:text-[#1A0B12] placeholder:normal-case placeholder:tracking-normal placeholder:font-sans placeholder:text-white/35 light:placeholder:text-[#6B5862]/65 focus:outline-none focus:border-[#C86B8B] light:focus:border-[#8C3D63] transition-colors text-center sm:text-left"
+      />
+      <button
+        type="submit"
+        data-loyalty-submit
+        class="h-12 px-6 rounded-full bg-[#9E4263] hover:bg-[#B24E72] text-white text-xs sm:text-sm font-medium tracking-wider uppercase transition-colors active:scale-[0.98] cursor-pointer shrink-0 disabled:opacity-55 disabled:cursor-not-allowed"
+      >
+        Consultar
+      </button>
+    </form>
+
+    <!-- Aviso de error o carga -->
+    <p
+      data-loyalty-status
+      role="status"
+      aria-live="polite"
+      class="hidden w-full max-w-md text-center text-xs px-4 py-2.5 rounded-2xl border mb-6"
+    />
+
+    <!-- Contenedor de la Tarjeta VIP (oculto hasta validar un código) -->
+    <section
+      data-loyalty-result
+      aria-label="Tu tarjeta virtual de fidelidad"
+      class="hidden w-full max-w-lg flex-col items-center gap-5"
+    >
+      <!-- Pase VIP gótico-editorial -->
+      <div
+        data-loyalty-card
+        class="relative w-full rounded-3xl overflow-hidden bg-gradient-to-br from-[#1F0C16] via-[#13080E] to-[#0B0408] border border-[#C86B8B]/35 shadow-[0_24px_60px_rgba(0,0,0,0.65)] p-5 sm:p-7 text-[#FAF2F6]"
+      >
+        <!-- Marco interior ornamental fino -->
+        <div
+          class="pointer-events-none absolute inset-2.5 rounded-[20px] border border-white/10"
+          aria-hidden="true"
+        />
+
+        <!-- Ornamentos SVG discretos en las 4 esquinas -->
+        <svg class="pointer-events-none absolute top-3.5 left-3.5 w-6 h-6 text-[#C86B8B]/55" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M2 14V4a2 2 0 0 1 2-2h10" />
+          <path d="M6 10V6h4" />
+        </svg>
+        <svg class="pointer-events-none absolute top-3.5 right-3.5 w-6 h-6 text-[#C86B8B]/55 rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M2 14V4a2 2 0 0 1 2-2h10" />
+          <path d="M6 10V6h4" />
+        </svg>
+        <svg class="pointer-events-none absolute bottom-3.5 left-3.5 w-6 h-6 text-[#C86B8B]/55 -rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M2 14V4a2 2 0 0 1 2-2h10" />
+          <path d="M6 10V6h4" />
+        </svg>
+        <svg class="pointer-events-none absolute bottom-3.5 right-3.5 w-6 h-6 text-[#C86B8B]/55 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <path d="M2 14V4a2 2 0 0 1 2-2h10" />
+          <path d="M6 10V6h4" />
+        </svg>
+
+        <!-- Cabecera del pase VIP -->
+        <div class="relative z-10 text-center pt-1">
+          <p class="font-display text-[10px] tracking-[0.34em] text-[#C86B8B] uppercase">
+            PASE VIP · FIDELIDAD
+          </p>
+          <p class="font-display text-xl sm:text-2xl tracking-[0.1em] text-white mt-1 leading-none">
+            ALEJANDRA&apos;S
+          </p>
+          <p class="font-display text-[9px] tracking-[0.36em] text-white/60 mt-1">
+            FASHION STORE
+          </p>
+        </div>
+
+        <!-- Divisor de cruces editorial -->
+        <div class="relative z-10 my-4 flex items-center text-white/30 text-[10px]" aria-hidden="true">
+          <span class="flex-1 h-px bg-white/12" />
+          <span class="px-2">×</span>
+          <span class="flex-1 h-px bg-white/12" />
+          <span class="px-2">×</span>
+          <span class="flex-1 h-px bg-white/12" />
+        </div>
+
+        <!-- Datos de la clienta + código + contador -->
+        <div class="relative z-10 flex items-end justify-between gap-3 mb-5 px-1">
+          <div class="min-w-0">
+            <p class="text-[10px] uppercase tracking-[0.22em] text-white/45">Titular</p>
+            <h2
+              data-card-cliente
+              class="font-serif text-2xl sm:text-[28px] text-[#FAF2F6] leading-tight truncate mt-0.5"
+            />
+          </div>
+
+          <div class="text-right shrink-0">
+            <span
+              data-card-codigo
+              class="inline-block px-2.5 py-1 rounded-full bg-white/5 border border-[#C86B8B]/40 font-mono text-[11px] tracking-[0.14em] text-[#E6B3C4]"
+            />
+            <p data-card-progress class="text-[11px] text-white/55 mt-1.5 tabular-nums" />
+          </div>
+        </div>
+
+        <!-- 10 casillas numeradas en dos filas de 5 -->
+        <div
+          data-card-stamps
+          class="relative z-10 grid grid-cols-5 gap-2 sm:gap-2.5"
+          aria-label="Progreso de 10 sellos"
+        />
+
+        <!-- Resumen de premios (Casilla 5 y Casilla 10) -->
+        <div class="relative z-10 mt-5 pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div
+            data-reward-5-box
+            class="rounded-xl px-3 py-2.5 bg-black/35 border border-white/10 flex items-center justify-between gap-2"
+          >
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.18em] text-white/50">Casilla 5</p>
+              <p class="font-serif text-base text-[#FAF2F6] leading-tight">20% de descuento</p>
+            </div>
+            <span
+              data-reward-5-badge
+              class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider shrink-0"
+            />
+          </div>
+
+          <div
+            data-reward-10-box
+            class="rounded-xl px-3 py-2.5 bg-black/35 border border-white/10 flex items-center justify-between gap-2"
+          >
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.18em] text-white/50">Casilla 10</p>
+              <p class="font-serif text-base text-[#FAF2F6] leading-tight">30% de descuento</p>
+            </div>
+            <span
+              data-reward-10-badge
+              class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider shrink-0"
+            />
+          </div>
+        </div>
+
+        <!-- Pie sutil dentro de la tarjeta -->
+        <p class="relative z-10 mt-4 text-center text-[10px] tracking-[0.18em] text-white/35 uppercase">
+          {BRAND.handle} · {BRAND.location}
+        </p>
+      </div>
+
+      <!-- Botón minimalista para descargar PNG -->
+      <div class="flex flex-col items-center gap-3 w-full">
+        <button
+          type="button"
+          data-download-card
+          class="px-5 py-2.5 rounded-full bg-black/35 light:bg-white border border-white/15 light:border-[#8C3D63]/35 text-xs sm:text-[13px] text-neutral-200 light:text-[#1A0B12] hover:border-[#C86B8B] hover:text-white light:hover:border-[#8C3D63] light:hover:text-[#8C3D63] active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+          </svg>
+          <span>Guardar tarjeta en mi galería</span>
+        </button>
+
+        <p class="text-center text-[11px] text-[#A1A1AA] light:text-[#6B5862] max-w-md leading-relaxed">
+          Solo los sellos y descuentos registrados en nuestro sistema oficial tienen validez al momento de tu compra.
+        </p>
+      </div>
+    </section>
+
+    <!-- Nota discreta para quienes aún no tienen código -->
+    <div class="mt-10 pt-6 border-t border-white/10 light:border-[#8C3D63]/20 text-center max-w-md">
+      <p class="text-xs text-[#B8AEB3] light:text-[#5B4852] leading-relaxed">
+        ¿Aún no tienes tu código de fidelidad? Con tu primera compra te asignamos uno.
+      </p>
+      <a
+        href={waDirectHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-2 inline-block font-serif italic text-base text-[#C86B8B] light:text-[#8C3D63] hover:underline"
+      >
+        Escríbenos por WhatsApp →
+      </a>
+    </div>
+  </main>
+
+  <StoreFooter />
+</Layout>
+
+<script>
+  interface TarjetaData {
+    codigo: string;
+    cliente: string;
+    sellos: number;
+    premio5Canjeado: boolean;
+    premio10Canjeado: boolean;
+  }
+
+  const form = document.querySelector<HTMLFormElement>('[data-loyalty-form]');
+  const codeInput = document.querySelector<HTMLInputElement>('[data-loyalty-input]');
+  const submitBtn = document.querySelector<HTMLButtonElement>('[data-loyalty-submit]');
+  const statusEl = document.querySelector<HTMLElement>('[data-loyalty-status]');
+  const resultSection = document.querySelector<HTMLElement>('[data-loyalty-result]');
+
+  const clienteEl = document.querySelector<HTMLElement>('[data-card-cliente]');
+  const codigoEl = document.querySelector<HTMLElement>('[data-card-codigo]');
+  const progressEl = document.querySelector<HTMLElement>('[data-card-progress]');
+  const stampsGrid = document.querySelector<HTMLElement>('[data-card-stamps]');
+
+  const r5Badge = document.querySelector<HTMLElement>('[data-reward-5-badge]');
+  const r10Badge = document.querySelector<HTMLElement>('[data-reward-10-badge]');
+  const downloadBtn = document.querySelector<HTMLButtonElement>('[data-download-card]');
+
+  let currentCard: TarjetaData | null = null;
+
+  const setStatus = (msg: string, type: 'error' | 'info' | 'clear') => {
+    if (!statusEl) return;
+    if (type === 'clear' || !msg) {
+      statusEl.classList.add('hidden');
+      statusEl.textContent = '';
+      return;
+    }
+    statusEl.textContent = msg;
+    statusEl.classList.remove(
+      'hidden',
+      'bg-red-950/40',
+      'border-red-400/30',
+      'text-red-200',
+      'light:bg-red-50',
+      'light:border-red-300',
+      'light:text-red-800',
+      'bg-black/35',
+      'border-white/15',
+      'text-neutral-200',
+      'light:bg-white',
+      'light:border-[#8C3D63]/30',
+      'light:text-[#1A0B12]'
+    );
+    if (type === 'error') {
+      statusEl.classList.add(
+        'bg-red-950/40',
+        'border-red-400/30',
+        'text-red-200',
+        'light:bg-red-50',
+        'light:border-red-300',
+        'light:text-red-800'
+      );
+    } else {
+      statusEl.classList.add(
+        'bg-black/35',
+        'border-white/15',
+        'text-neutral-200',
+        'light:bg-white',
+        'light:border-[#8C3D63]/30',
+        'light:text-[#1A0B12]'
+      );
+    }
+  };
+
+  const applyRewardBadge = (
+    el: HTMLElement | null,
+    reached: boolean,
+    redeemed: boolean
+  ) => {
+    if (!el) return;
+    el.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider shrink-0 border';
+    if (redeemed) {
+      el.textContent = 'Canjeado';
+      el.classList.add('bg-white/5', 'border-white/15', 'text-white/45');
+    } else if (reached) {
+      el.textContent = 'Disponible';
+      el.classList.add('bg-[#9E4263]/30', 'border-[#C86B8B]/70', 'text-[#F5CAD8]');
+    } else {
+      el.textContent = 'Bloqueado';
+      el.classList.add('bg-transparent', 'border-white/12', 'text-white/40');
+    }
+  };
+
+  const renderCard = (data: TarjetaData) => {
+    currentCard = data;
+    if (clienteEl) clienteEl.textContent = data.cliente || 'Clienta VIP';
+    if (codigoEl) codigoEl.textContent = data.codigo;
+    if (progressEl) progressEl.textContent = `${data.sellos} / 10 sellos`;
+
+    applyRewardBadge(r5Badge, data.sellos >= 5, data.premio5Canjeado);
+    applyRewardBadge(r10Badge, data.sellos >= 10, data.premio10Canjeado);
+
+    if (stampsGrid) {
+      stampsGrid.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const isStamped = i <= data.sellos;
+        const isMilestone5 = i === 5;
+        const isMilestone10 = i === 10;
+        const isMilestone = isMilestone5 || isMilestone10;
+        const isRedeemed =
+          (isMilestone5 && data.premio5Canjeado) ||
+          (isMilestone10 && data.premio10Canjeado);
+
+        const cell = document.createElement('div');
+        cell.className = [
+          'relative aspect-square rounded-2xl border flex flex-col items-center justify-center p-1 transition-all',
+          isStamped
+            ? 'bg-[#9E4263]/28 border-[#C86B8B]/80 shadow-[inset_0_0_18px_rgba(200,107,139,0.22)]'
+            : isMilestone
+              ? 'bg-black/40 border-[#C86B8B]/35 border-dashed'
+              : 'bg-black/30 border-white/10',
+        ].join(' ');
+
+        const numSpan = document.createElement('span');
+        numSpan.className = `absolute top-1.5 left-2 text-[9px] font-mono tabular-nums ${
+          isStamped ? 'text-[#E6B3C4]/85' : 'text-white/30'
+        }`;
+        numSpan.textContent = String(i);
+        cell.appendChild(numSpan);
+
+        if (isMilestone) {
+          const rewardLabel = document.createElement('span');
+          rewardLabel.className = `font-display text-[11px] sm:text-xs tracking-wider leading-none ${
+            isRedeemed
+              ? 'text-white/40 line-through'
+              : isStamped
+                ? 'text-[#FAF2F6]'
+                : 'text-[#C86B8B]/85'
+          }`;
+          rewardLabel.textContent = isMilestone5 ? '20%' : '30%';
+
+          const subLabel = document.createElement('span');
+          subLabel.className = `text-[8px] uppercase tracking-wider mt-1 ${
+            isRedeemed
+              ? 'text-white/35'
+              : isStamped
+                ? 'text-[#F5CAD8]'
+                : 'text-white/45'
+          }`;
+          subLabel.textContent = isRedeemed
+            ? 'Canjeado'
+            : isStamped
+              ? 'Listo'
+              : 'DESC.';
+
+          cell.appendChild(rewardLabel);
+          cell.appendChild(subLabel);
+        } else if (isStamped) {
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('aria-hidden', 'true');
+          svg.setAttribute('class', 'w-5 h-5 sm:w-6 sm:h-6 fill-[#C86B8B]');
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute(
+            'd',
+            'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'
+          );
+          svg.appendChild(path);
+          cell.appendChild(svg);
+        } else {
+          const dot = document.createElement('span');
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-white/15';
+          cell.appendChild(dot);
+        }
+
+        stampsGrid.appendChild(cell);
+      }
+    }
+
+    resultSection?.classList.remove('hidden');
+    resultSection?.classList.add('flex');
+  };
+
+  const lookupCode = async (rawCode: string, updateUrl = true) => {
+    const clean = rawCode.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    if (codeInput) codeInput.value = clean;
+
+    if (clean.length < 3) {
+      resultSection?.classList.add('hidden');
+      resultSection?.classList.remove('flex');
+      setStatus('Ingresa un código válido (ej: ALE-849).', 'error');
+      return;
+    }
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Buscando...';
+    }
+    setStatus('Consultando tu tarjeta...', 'info');
+
+    try {
+      const res = await fetch(`/api/fidelidad?codigo=${encodeURIComponent(clean)}`, {
+        cache: 'no-store',
+      });
+      const data = await res.json().catch(() => ({ ok: false, error: 'Error inesperado.' }));
+
+      if (!res.ok || !data.ok || !data.tarjeta) {
+        resultSection?.classList.add('hidden');
+        resultSection?.classList.remove('flex');
+        setStatus(data.error || 'No se encontró la tarjeta.', 'error');
+        return;
+      }
+
+      setStatus('', 'clear');
+      renderCard(data.tarjeta);
+
+      if (updateUrl) {
+        const nextUrl = `${window.location.pathname}?codigo=${encodeURIComponent(data.tarjeta.codigo)}`;
+        window.history.replaceState(null, '', nextUrl);
+      }
+    } catch {
+      setStatus('No se pudo conectar con el servidor. Intenta de nuevo.', 'error');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Consultar';
+      }
+    }
+  };
+
+  codeInput?.addEventListener('input', () => {
+    const pos = codeInput.selectionStart;
+    codeInput.value = codeInput.value.toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    if (pos !== null) codeInput.setSelectionRange(pos, pos);
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    lookupCode(codeInput?.value || '');
+  });
+
+  // Exportar tarjeta a PNG usando Canvas nativo (sin librerías externas)
+  const drawRoundedRect = (
+    ctx: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    r: number
+  ) => {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  };
+
+  const drawHeart = (ctx: CanvasRenderingContext2D, cx: number, cy: number, size: number) => {
+    ctx.save();
+    ctx.translate(cx, cy - size * 0.15);
+    ctx.beginPath();
+    ctx.moveTo(0, size * 0.45);
+    ctx.bezierCurveTo(-size * 0.8, -size * 0.05, -size * 0.6, -size * 0.65, 0, -size * 0.22);
+    ctx.bezierCurveTo(size * 0.6, -size * 0.65, size * 0.8, -size * 0.05, 0, size * 0.45);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  };
+
+  downloadBtn?.addEventListener('click', () => {
+    if (!currentCard) return;
+    const W = 1080;
+    const H = 1280;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Fondo degradado vino oscuro / obsidiana
+    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+    bgGrad.addColorStop(0, '#220D18');
+    bgGrad.addColorStop(0.5, '#13080E');
+    bgGrad.addColorStop(1, '#090306');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Marco exterior + marco ornamental interior
+    drawRoundedRect(ctx, 42, 42, W - 84, H - 84, 38);
+    ctx.strokeStyle = 'rgba(200, 107, 139, 0.45)';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    drawRoundedRect(ctx, 64, 64, W - 128, H - 128, 28);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Encabezado
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#C86B8B';
+    ctx.font = '600 20px sans-serif';
+    ctx.fillText('PASE VIP · TARJETA DE FIDELIDAD', W / 2, 138);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 62px Georgia, serif';
+    ctx.fillText("ALEJANDRA'S", W / 2, 212);
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+    ctx.font = '600 20px sans-serif';
+    ctx.fillText('FASHION STORE', W / 2, 248);
+
+    // Línea divisoria con cruces
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(110, 290);
+    ctx.lineTo(W - 110, 290);
+    ctx.stroke();
+
+    // Titular y código
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.48)';
+    ctx.font = '600 18px sans-serif';
+    ctx.fillText('TITULAR', 110, 355);
+
+    ctx.fillStyle = '#FAF2F6';
+    ctx.font = '600 44px Georgia, serif';
+    ctx.fillText(currentCard.cliente || 'Clienta VIP', 110, 408);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#E6B3C4';
+    ctx.font = '700 26px monospace';
+    ctx.fillText(currentCard.codigo, W - 110, 384);
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+    ctx.font = '500 22px sans-serif';
+    ctx.fillText(`${currentCard.sellos} / 10 sellos`, W - 110, 418);
+
+    // 10 casillas en 2 filas de 5
+    const cols = 5;
+    const gap = 24;
+    const gridW = W - 220;
+    const cellSize = (gridW - gap * (cols - 1)) / cols;
+    const startX = 110;
+    const startY = 475;
+
+    for (let i = 1; i <= 10; i++) {
+      const idx = i - 1;
+      const col = idx % cols;
+      const row = Math.floor(idx / cols);
+      const x = startX + col * (cellSize + gap);
+      const y = startY + row * (cellSize + gap);
+
+      const isStamped = i <= currentCard.sellos;
+      const isM5 = i === 5;
+      const isM10 = i === 10;
+      const isMilestone = isM5 || isM10;
+      const isRedeemed =
+        (isM5 && currentCard.premio5Canjeado) ||
+        (isM10 && currentCard.premio10Canjeado);
+
+      drawRoundedRect(ctx, x, y, cellSize, cellSize, 24);
+      ctx.fillStyle = isStamped
+        ? 'rgba(158, 66, 99, 0.30)'
+        : 'rgba(0, 0, 0, 0.35)';
+      ctx.fill();
+
+      ctx.strokeStyle = isStamped
+        ? 'rgba(200, 107, 139, 0.85)'
+        : isMilestone
+          ? 'rgba(200, 107, 139, 0.40)'
+          : 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = isStamped ? 2.5 : 1.5;
+      ctx.stroke();
+
+      // Número en esquina superior izquierda
+      ctx.textAlign = 'left';
+      ctx.fillStyle = isStamped ? 'rgba(230, 179, 196, 0.9)' : 'rgba(255, 255, 255, 0.32)';
+      ctx.font = '600 18px monospace';
+      ctx.fillText(String(i), x + 16, y + 30);
+
+      // Centro de la casilla
+      ctx.textAlign = 'center';
+      if (isMilestone) {
+        ctx.fillStyle = isRedeemed ? 'rgba(255,255,255,0.4)' : isStamped ? '#FAF2F6' : '#C86B8B';
+        ctx.font = '700 32px sans-serif';
+        ctx.fillText(isM5 ? '20%' : '30%', x + cellSize / 2, y + cellSize / 2 + 8);
+
+        ctx.fillStyle = isRedeemed ? 'rgba(255,255,255,0.35)' : isStamped ? '#F5CAD8' : 'rgba(255,255,255,0.5)';
+        ctx.font = '600 15px sans-serif';
+        ctx.fillText(
+          isRedeemed ? 'CANJEADO' : isStamped ? 'DISPONIBLE' : 'DESC.',
+          x + cellSize / 2,
+          y + cellSize / 2 + 34
+        );
+      } else if (isStamped) {
+        ctx.fillStyle = '#C86B8B';
+        drawHeart(ctx, x + cellSize / 2, y + cellSize / 2 + 8, 42);
+      } else {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+        ctx.beginPath();
+        ctx.arc(x + cellSize / 2, y + cellSize / 2 + 6, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Resumen de premios
+    const summaryY = startY + cellSize * 2 + gap + 54;
+    const status5 = currentCard.premio5Canjeado
+      ? 'Canjeado'
+      : currentCard.sellos >= 5
+        ? 'Disponible'
+        : 'Bloqueado';
+    const status10 = currentCard.premio10Canjeado
+      ? 'Canjeado'
+      : currentCard.sellos >= 10
+        ? 'Disponible'
+        : 'Bloqueado';
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#E6B3C4';
+    ctx.font = '600 22px sans-serif';
+    ctx.fillText(
+      `Casilla 5 (20% DESC.): ${status5}   ·   Casilla 10 (30% DESC.): ${status10}`,
+      W / 2,
+      summaryY
+    );
+
+    // Pie de página antifraude
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+    ctx.font = '500 18px sans-serif';
+    ctx.fillText('@alejandrass.store · Acarigua, Portuguesa', W / 2, H - 150);
+
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+    ctx.font = '400 16px sans-serif';
+    ctx.fillText(
+      'Solo los sellos registrados en nuestro sistema oficial tienen validez al comprar.',
+      W / 2,
+      H - 110
+    );
+
+    const link = document.createElement('a');
+    link.download = `tarjeta-fidelidad-${currentCard.codigo}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+
+  // Si viene ?codigo=... en la URL (ej. desde WhatsApp), consultar automáticamente
+  const urlCode = new URLSearchParams(window.location.search).get('codigo');
+  if (urlCode) {
+    lookupCode(urlCode, false);
+  }
+</script>
+

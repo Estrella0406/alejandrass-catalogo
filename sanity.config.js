@@ -74,6 +74,16 @@ export default defineConfig({
                     { field: '_createdAt', direction: 'desc' },
                   ])
               ),
+            S.listItem()
+              .title('Tarjetas de Fidelidad')
+              .child(
+                S.documentTypeList('tarjetaFidelidad')
+                  .title('Tarjetas de Fidelidad')
+                  .defaultOrdering([
+                    { field: 'sellos', direction: 'desc' },
+                    { field: 'cliente', direction: 'asc' },
+                  ])
+              ),
           ]),
     }),
   ],

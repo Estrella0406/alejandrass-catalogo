@@ -129,6 +129,15 @@ const waDirectHref = buildGeneralWhatsAppUrl();
               <p class="pt-3 pr-8 text-sm text-[#A1A1AA] light:text-[#5B4852] leading-relaxed">
                 {info.content}
               </p>
+              {info.id === 'fidelidad' && (
+                <a
+                  href="/fidelidad"
+                  class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-medium text-[#C86B8B] light:text-[#8C3D63] hover:underline"
+                >
+                  <span>Consultar mi Tarjeta de Fidelidad</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              )}
             </div>
           </div>
         </div>
