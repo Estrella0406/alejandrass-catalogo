@@ -1,11 +1,14 @@
 ---
 import { BRAND } from '../config/brand.js';
 
+const resenasHref = Astro.url.pathname.startsWith('/catalogo') ? '#resenas' : '/#resenas';
+
 const navLinks = [
   { label: 'Inicio', href: '/#top' },
   { label: 'Lo nuevo', href: '/#lo-nuevo' },
   { label: 'Catálogo', href: '/catalogo' },
   { label: 'Colecciones', href: '/#colecciones' },
+  { label: 'Reseñas', href: resenasHref },
   { label: 'Fidelidad', href: '/fidelidad' },
   { label: 'Redes', href: '#redes' },
   { label: 'Información', href: '#informacion' },
