@@ -570,28 +570,104 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
         </p>
       </div>
 
-      <!-- Lista de artículos -->
-      <div data-cart-list class="hidden flex-1 overflow-y-auto no-scrollbar divide-y divide-[#26262C]/70 light:divide-[#EBD9E2] pr-0.5" />
+      <!-- Contenido desplazable: lista de artículos + preferencias de entrega y pago -->
+      <div data-cart-body class="hidden flex-1 overflow-y-auto no-scrollbar pr-0.5 space-y-4">
+        <div data-cart-list class="divide-y divide-[#26262C]/70 light:divide-[#EBD9E2]" />
 
-      <!-- Total + Enviar por WhatsApp -->
-      <div data-cart-footer class="hidden pt-4 mt-4 border-t border-[#26262C] light:border-[#EBD9E2] space-y-3.5">
+        <!-- Bloque compacto: Preferencias de entrega y pago -->
+        <div class="rounded-2xl bg-[#0D0B0F] light:bg-[#FDF6F9] border border-white/10 light:border-[#8C3D63]/22 p-3.5 space-y-3">
+          <p class="text-[10px] uppercase tracking-[0.22em] text-[#A1A1AA] light:text-[#6B5862] font-semibold">
+            Preferencias de entrega y pago
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="cart-pref-nombre" class="sr-only">Tu nombre o apellido</label>
+              <input
+                id="cart-pref-nombre"
+                type="text"
+                data-pref-nombre
+                maxlength="60"
+                placeholder="Tu nombre o apellido *"
+                autocomplete="name"
+                class="w-full h-10 px-3 rounded-xl bg-[#16131A] light:bg-white border border-white/12 light:border-[#8C3D63]/28 text-xs text-white light:text-[#1A0B12] placeholder:text-[#A1A1AA]/65 light:placeholder:text-[#6B5862]/65 focus:outline-none focus:border-white/35 light:focus:border-[#8C3D63] transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="cart-pref-ciudad" class="sr-only">Ciudad o agencia de envío</label>
+              <input
+                id="cart-pref-ciudad"
+                type="text"
+                data-pref-ciudad
+                maxlength="80"
+                placeholder="Ciudad o agencia, ej. Acarigua / Araure *"
+                class="w-full h-10 px-3 rounded-xl bg-[#16131A] light:bg-white border border-white/12 light:border-[#8C3D63]/28 text-xs text-white light:text-[#1A0B12] placeholder:text-[#A1A1AA]/65 light:placeholder:text-[#6B5862]/65 focus:outline-none focus:border-white/35 light:focus:border-[#8C3D63] transition-colors"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <div>
+              <label for="cart-pref-entrega" class="block text-[10px] uppercase tracking-[0.18em] text-[#A1A1AA] light:text-[#6B5862] mb-1">
+                Entrega
+              </label>
+              <select
+                id="cart-pref-entrega"
+                data-pref-entrega
+                class="w-full h-10 px-3 rounded-xl bg-[#16131A] light:bg-white border border-white/12 light:border-[#8C3D63]/28 text-xs text-white light:text-[#1A0B12] focus:outline-none focus:border-white/35 light:focus:border-[#8C3D63] transition-colors cursor-pointer"
+              >
+                <option value="Entrega personal en Acarigua (Portuguesa)">Entrega personal en Acarigua (Portuguesa)</option>
+                <option value="Entrega personal en Araure (Portuguesa)">Entrega personal en Araure (Portuguesa)</option>
+                <option value="Delivery local">Delivery local</option>
+                <option value="Envío nacional (MRW / Zoom)">Envío nacional (MRW / Zoom)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="cart-pref-pago" class="block text-[10px] uppercase tracking-[0.18em] text-[#A1A1AA] light:text-[#6B5862] mb-1">
+                Método de pago
+              </label>
+              <select
+                id="cart-pref-pago"
+                data-pref-pago
+                class="w-full h-10 px-3 rounded-xl bg-[#16131A] light:bg-white border border-white/12 light:border-[#8C3D63]/28 text-xs text-white light:text-[#1A0B12] focus:outline-none focus:border-white/35 light:focus:border-[#8C3D63] transition-colors cursor-pointer"
+              >
+                <option value="Pago Móvil">Pago Móvil</option>
+                <option value="Binance (USDT)">Binance (USDT)</option>
+                <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+                <option value="Divisas (Efectivo)">Divisas (Efectivo)</option>
+              </select>
+            </div>
+          </div>
+
+          <p
+            data-cart-error
+            role="alert"
+            class="hidden text-[11px] text-[#E6A3B8] light:text-[#9E2B52] leading-snug"
+          >
+            Por favor indica tu nombre y ciudad
+          </p>
+        </div>
+      </div>
+
+      <!-- Total + Generar pedido para WhatsApp -->
+      <div data-cart-footer class="hidden pt-3.5 mt-3.5 border-t border-[#26262C] light:border-[#EBD9E2] space-y-3">
         <div class="flex items-baseline justify-between">
-          <span class="text-xs uppercase tracking-[0.22em] text-[#A1A1AA] light:text-[#6B5862] font-semibold">TOTAL</span>
+          <span class="text-xs uppercase tracking-[0.22em] text-[#A1A1AA] light:text-[#6B5862] font-semibold">SUBTOTAL ESTIMADO</span>
           <span data-cart-total class="font-serif text-3xl text-white light:text-[#1A0B12] font-semibold tabular-nums">0$</span>
         </div>
 
-        <a
+        <button
+          type="button"
           data-cart-send-wa
-          href={waDirectHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="w-full h-12 rounded-full bg-[#25D366] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 hover:brightness-105 active:scale-[0.98] transition-all shadow-[0_6px_20px_rgba(37,211,102,0.3)]"
+          class="w-full h-12 rounded-full bg-[#25D366] text-white font-semibold text-sm inline-flex items-center justify-center gap-2 hover:brightness-105 active:scale-[0.98] transition-all shadow-[0_6px_20px_rgba(37,211,102,0.3)] cursor-pointer"
         >
           <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.87 11.87 0 0 0 5.75 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.43Zm-8.46 18.32h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.88 9.88 0 0 1-1.51-5.24c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
           </svg>
-          <span>Enviar pedido por WhatsApp</span>
-        </a>
+          <span>Generar pedido para WhatsApp</span>
+        </button>
 
         <p class="text-center text-xs text-[#A1A1AA] leading-relaxed">
           Te respondemos por WhatsApp para confirmar, coordinar el pago y la entrega.
@@ -603,6 +679,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
 
 <script define:vars={{ productosData: productos, waBaseUrl: BRAND.whatsappUrl, brandHandle: BRAND.handle }}>
   const STORAGE_KEY = 'alejandrass-bolsa-v1';
+  const PREFS_STORAGE_KEY = 'alejandrass-preferencias-v1';
 
   const formatPrecio = (precio) => {
     const num = Number(precio);
@@ -714,26 +791,133 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
   const cartBadge = document.querySelector('[data-cart-badge]');
   const cartModal = document.querySelector('[data-cart-modal]');
   const cartEmpty = document.querySelector('[data-cart-empty]');
+  const cartBody = document.querySelector('[data-cart-body]');
   const cartList = document.querySelector('[data-cart-list]');
   const cartFooter = document.querySelector('[data-cart-footer]');
   const cartTotalEl = document.querySelector('[data-cart-total]');
   const cartSendWa = document.querySelector('[data-cart-send-wa]');
+  const cartErrorEl = document.querySelector('[data-cart-error]');
+
+  const prefNombreInput = document.querySelector('[data-pref-nombre]');
+  const prefCiudadInput = document.querySelector('[data-pref-ciudad]');
+  const prefEntregaSelect = document.querySelector('[data-pref-entrega]');
+  const prefPagoSelect = document.querySelector('[data-pref-pago]');
+
+  const loadOrderPrefs = () => {
+    try {
+      const raw = localStorage.getItem(PREFS_STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (saved && typeof saved === 'object') {
+        if (prefNombreInput && typeof saved.nombre === 'string') prefNombreInput.value = saved.nombre;
+        if (prefCiudadInput && typeof saved.ciudad === 'string') prefCiudadInput.value = saved.ciudad;
+        if (prefEntregaSelect && typeof saved.entrega === 'string') prefEntregaSelect.value = saved.entrega;
+        if (prefPagoSelect && typeof saved.pago === 'string') prefPagoSelect.value = saved.pago;
+      }
+    } catch {}
+  };
+
+  const saveOrderPrefs = () => {
+    try {
+      localStorage.setItem(
+        PREFS_STORAGE_KEY,
+        JSON.stringify({
+          nombre: prefNombreInput?.value || '',
+          ciudad: prefCiudadInput?.value || '',
+          entrega: prefEntregaSelect?.value || '',
+          pago: prefPagoSelect?.value || '',
+        })
+      );
+    } catch {}
+  };
+
+  const clearFieldHighlight = (input) => {
+    if (!input) return;
+    input.classList.remove('border-[#C86B8B]', 'ring-1', 'ring-[#C86B8B]/40');
+  };
+
+  const highlightField = (input) => {
+    if (!input) return;
+    input.classList.add('border-[#C86B8B]', 'ring-1', 'ring-[#C86B8B]/40');
+  };
+
+  [prefNombreInput, prefCiudadInput].forEach((input) => {
+    input?.addEventListener('input', () => {
+      clearFieldHighlight(input);
+      if ((prefNombreInput?.value || '').trim() && (prefCiudadInput?.value || '').trim()) {
+        cartErrorEl?.classList.add('hidden');
+      }
+      saveOrderPrefs();
+    });
+  });
+
+  [prefEntregaSelect, prefPagoSelect].forEach((sel) => {
+    sel?.addEventListener('change', saveOrderPrefs);
+  });
+
+  loadOrderPrefs();
+
+  const formatUsd = (amount) => {
+    const num = Number(amount);
+    if (!Number.isFinite(num)) return '$0.00';
+    return `$${num.toFixed(2)}`;
+  };
 
   const buildCartWhatsAppLink = () => {
-    const lines = [`Hola ${brandHandle} 🖤 quiero hacer este pedido:`];
-    let total = 0;
+    const nombre = (prefNombreInput?.value || '').trim();
+    const ciudad = (prefCiudadInput?.value || '').trim();
+    const entrega = prefEntregaSelect?.value || 'Entrega personal en Acarigua (Portuguesa)';
+    const pago = prefPagoSelect?.value || 'Pago Móvil';
 
+    const lines = [
+      '🖤 *HOLA ALEJANDRASS STORE* ✨',
+      'Quiero realizar el siguiente pedido desde el catálogo web:',
+      '',
+      `👤 *Clienta/e:* ${nombre}`,
+      `📍 *Ciudad / Agencia:* ${ciudad}`,
+      '',
+      '📦 *ARTÍCULOS SELECCIONADOS:*',
+    ];
+
+    let total = 0;
     cart.forEach((entry) => {
       const subtotal = entry.precio * entry.qty;
       total += subtotal;
-      const tallaTxt = entry.talla ? ` (Talla ${entry.talla})` : '';
-      lines.push(`• ${entry.qty}x ${entry.nombre}${tallaTxt} — ${formatPrecio(subtotal)}`);
+      const tallaTxt = entry.talla ? ` [Talla ${entry.talla}]` : '';
+      lines.push(`• ${entry.qty}x ${entry.nombre}${tallaTxt} — ${formatUsd(subtotal)}`);
     });
 
     lines.push('');
-    lines.push(`*TOTAL: ${formatPrecio(total)}*`);
+    lines.push(`💰 *Subtotal estimado:* ${formatUsd(total)} USD`);
+    lines.push(`🚚 *Entrega:* ${entrega}`);
+    lines.push(`💳 *Método de pago:* ${pago}`);
+
     return `${waBaseUrl}?text=${encodeURIComponent(lines.join('\n'))}`;
   };
+
+  cartSendWa?.addEventListener('click', () => {
+    if (cart.length === 0) return;
+    const nombreVal = (prefNombreInput?.value || '').trim();
+    const ciudadVal = (prefCiudadInput?.value || '').trim();
+
+    clearFieldHighlight(prefNombreInput);
+    clearFieldHighlight(prefCiudadInput);
+
+    if (!nombreVal || !ciudadVal) {
+      if (!nombreVal) highlightField(prefNombreInput);
+      if (!ciudadVal) highlightField(prefCiudadInput);
+      cartErrorEl?.classList.remove('hidden');
+      const firstMissing = !nombreVal ? prefNombreInput : prefCiudadInput;
+      firstMissing?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      firstMissing?.focus();
+      return;
+    }
+
+    cartErrorEl?.classList.add('hidden');
+    saveOrderPrefs();
+    const url = buildCartWhatsAppLink();
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
 
   const renderCart = () => {
     const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
@@ -746,11 +930,10 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
 
     const isEmpty = cart.length === 0;
     cartEmpty?.classList.toggle('hidden', !isEmpty);
-    cartList?.classList.toggle('hidden', isEmpty);
+    cartBody?.classList.toggle('hidden', isEmpty);
     cartFooter?.classList.toggle('hidden', isEmpty);
 
     if (cartTotalEl) cartTotalEl.textContent = formatPrecio(totalPrice);
-    if (cartSendWa) cartSendWa.setAttribute('href', buildCartWhatsAppLink());
 
     if (cartList) {
       cartList.innerHTML = '';
