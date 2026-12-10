@@ -553,7 +553,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
   >
     <div
       data-cart-modal-sheet
-      class="animate-sheet-up relative w-full sm:max-w-md max-h-[88dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-[#141418] light:bg-white border border-[#26262C] light:border-[#EBD9E2] p-5 pb-6 shadow-2xl"
+      class="animate-sheet-up relative w-full sm:max-w-md max-h-[88dvh] overscroll-contain flex flex-col rounded-t-3xl sm:rounded-3xl bg-[#141418] light:bg-white border border-[#26262C] light:border-[#EBD9E2] p-5 pb-6 shadow-2xl"
     >
       <div class="w-10 h-1 rounded-full bg-white/20 light:bg-[#9E4263]/20 mx-auto mb-3 sm:hidden" aria-hidden="true" />
       <button
@@ -1085,6 +1085,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
     renderCart();
     cartModal?.classList.remove('hidden');
     cartModal?.classList.add('flex');
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
   };
 
@@ -1092,6 +1093,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
     cartStep = 'items';
     cartModal?.classList.add('hidden');
     cartModal?.classList.remove('flex');
+    document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
   };
 
@@ -1308,12 +1310,14 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
 
     productModal.classList.remove('hidden');
     productModal.classList.add('flex');
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
   };
 
   const closeProductModal = () => {
     productModal?.classList.add('hidden');
     productModal?.classList.remove('flex');
+    document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
     const currentParams = new URLSearchParams(window.location.search);
     if (currentParams.has('producto')) {
