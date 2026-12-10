@@ -80,7 +80,7 @@ export const producto = defineType({
       type: 'string',
       description: 'Texto corto que se muestra en el círculo negro sobre la foto.',
       validation: (Rule) =>
-        Rule.max(8).warning('Mantenlo corto (máx. 6–8 caracteres, ej. S/M).'),
+        Rule.max(8).error('Máximo 8 caracteres (ej. M, S/M, XS/S/M, Única).'),
       hidden: ({ document }) => !document?.tieneTallas,
     }),
     defineField({

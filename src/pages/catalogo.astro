@@ -278,9 +278,9 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
                       </span>
                     ) : null}
 
-                    <!-- Insignia circular talla (S/M) abajo a la derecha -->
+                    <!-- Insignia adaptable de talla (M, S/M, XS/S/M, Única) abajo a la derecha -->
                     {prod.etiquetaTalla && (
-                      <span class="absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full bg-[#0A0A0C]/92 border-2 border-white/90 text-white text-[10px] font-bold flex items-center justify-center shadow-md -rotate-12">
+                      <span class="absolute bottom-2.5 right-2.5 min-w-9 h-9 px-2 rounded-full bg-[#0A0A0C]/92 border-2 border-white/90 text-white text-[10px] font-bold flex items-center justify-center whitespace-nowrap shadow-md -rotate-12">
                         {prod.etiquetaTalla}
                       </span>
                     )}
@@ -553,9 +553,9 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
   >
     <div
       data-cart-modal-sheet
-      class="animate-sheet-up relative w-full sm:max-w-lg md:max-w-3xl max-h-[90dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-[#141418] light:bg-white border border-[#26262C] light:border-[#EBD9E2] p-5 pb-6 shadow-2xl"
+      class="animate-sheet-up relative w-full sm:max-w-md max-h-[88dvh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-[#141418] light:bg-white border border-[#26262C] light:border-[#EBD9E2] p-5 pb-6 shadow-2xl"
     >
-      <div class="w-10 h-1 rounded-full bg-white/20 light:bg-[#9E4263]/15 mx-auto mb-3 sm:hidden" aria-hidden="true" />
+      <div class="w-10 h-1 rounded-full bg-white/20 light:bg-[#9E4263]/20 mx-auto mb-3 sm:hidden" aria-hidden="true" />
       <button
         type="button"
         data-close-cart-modal
@@ -565,7 +565,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
         ×
       </button>
 
-      <h2 class="font-display text-3xl tracking-[0.06em] text-white light:text-[#9E4263] text-center pb-4">
+      <h2 data-cart-heading class="font-display text-3xl tracking-[0.06em] text-white light:text-[#9E4263] text-center pb-4">
         TU BOLSA
       </h2>
 
@@ -577,15 +577,24 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
         </p>
       </div>
 
-      <!-- Contenido: en móvil scroll vertical continuo (productos + formulario); en PC 2 columnas (productos con scroll a la izquierda + preferencias a la derecha) -->
-      <div data-cart-body class="hidden flex-1 min-h-0 overflow-y-auto md:overflow-hidden no-scrollbar flex flex-col gap-4 md:grid md:grid-cols-2 md:gap-5 md:items-start">
-        <div
-          data-cart-list
-          class="shrink-0 md:max-h-[46vh] md:overflow-y-auto no-scrollbar divide-y divide-[#26262C]/70 light:divide-[#EBD9E2] md:pr-1"
-        />
+      <!-- PASO 1: Lista limpia de productos -->
+      <div
+        data-cart-list
+        class="hidden flex-1 min-h-0 overflow-y-auto no-scrollbar divide-y divide-[#26262C]/70 light:divide-[#EBD9E2] pr-0.5"
+      />
 
-        <!-- Bloque compacto: Preferencias de entrega y pago -->
-        <div class="rounded-2xl bg-[#0D0B0F] light:bg-[#FDF6F9] border border-white/10 light:border-[#8C3D63]/22 p-3.5 sm:p-4 space-y-3">
+      <!-- PASO 2: Preferencias de entrega y pago (solo aparece al pulsar "Generar pedido") -->
+      <div data-cart-step-form class="hidden flex-1 min-h-0 overflow-y-auto no-scrollbar space-y-3.5 pr-0.5">
+        <button
+          type="button"
+          data-cart-back
+          class="inline-flex items-center gap-1.5 text-xs text-[#A1A1AA] light:text-[#8C3D63] hover:text-white light:hover:text-[#9E4263] transition-colors cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Volver a los productos</span>
+        </button>
+
+        <div class="rounded-2xl bg-[#0D0B0F] light:bg-[#FDF6F9] border border-white/10 light:border-[#8C3D63]/22 p-4 space-y-3">
           <p class="text-[10px] uppercase tracking-[0.22em] text-[#A1A1AA] light:text-[#6B5862] font-semibold">
             Preferencias de entrega y pago
           </p>
@@ -661,7 +670,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
         </div>
       </div>
 
-      <!-- Total + Generar pedido + Vaciar bolsa -->
+      <!-- Total + Botón de paso + Vaciar bolsa -->
       <div data-cart-footer class="hidden pt-3.5 mt-3.5 border-t border-[#26262C] light:border-[#EBD9E2] space-y-3">
         <div class="flex items-baseline justify-between gap-3">
           <span class="text-xs uppercase tracking-[0.22em] text-[#A1A1AA] light:text-[#6B5862] font-semibold">SUBTOTAL ESTIMADO</span>
@@ -677,7 +686,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
             <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.87 11.87 0 0 0 5.75 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.43Zm-8.46 18.32h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.88 9.88 0 0 1-1.51-5.24c0-5.46 4.44-9.9 9.91-9.9 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7c0 5.46-4.45 9.88-9.91 9.88Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
             </svg>
-            <span>Generar pedido</span>
+            <span data-cart-cta-label>Generar pedido</span>
           </button>
         </div>
 
@@ -813,14 +822,30 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
   const cartBtn = document.querySelector('[data-open-cart]');
   const cartBadge = document.querySelector('[data-cart-badge]');
   const cartModal = document.querySelector('[data-cart-modal]');
+  const cartHeading = document.querySelector('[data-cart-heading]');
   const cartEmpty = document.querySelector('[data-cart-empty]');
-  const cartBody = document.querySelector('[data-cart-body]');
   const cartList = document.querySelector('[data-cart-list]');
+  const cartStepForm = document.querySelector('[data-cart-step-form]');
+  const cartBackBtn = document.querySelector('[data-cart-back]');
   const cartFooter = document.querySelector('[data-cart-footer]');
   const cartTotalEl = document.querySelector('[data-cart-total]');
   const cartSendWa = document.querySelector('[data-cart-send-wa]');
+  const cartCtaLabel = document.querySelector('[data-cart-cta-label]');
   const clearCartBtn = document.querySelector('[data-clear-cart]');
   const cartErrorEl = document.querySelector('[data-cart-error]');
+
+  let cartStep = 'items'; // 'items' | 'form'
+
+  const setCartStep = (step) => {
+    cartStep = step;
+    const isEmpty = cart.length === 0;
+    const showForm = !isEmpty && step === 'form';
+    cartList?.classList.toggle('hidden', isEmpty || showForm);
+    cartStepForm?.classList.toggle('hidden', !showForm);
+    if (cartHeading) cartHeading.textContent = showForm ? 'DATOS DEL PEDIDO' : 'TU BOLSA';
+    if (cartCtaLabel) cartCtaLabel.textContent = showForm ? 'Enviar pedido' : 'Generar pedido';
+    if (!showForm) cartErrorEl?.classList.add('hidden');
+  };
 
   const prefNombreInput = document.querySelector('[data-pref-nombre]');
   const prefCiudadInput = document.querySelector('[data-pref-ciudad]');
@@ -924,6 +949,17 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
 
   cartSendWa?.addEventListener('click', () => {
     if (cart.length === 0) return;
+
+    // Paso 1 → Paso 2: ocultar productos y mostrar formulario de entrega y pago
+    if (cartStep === 'items') {
+      setCartStep('form');
+      if (!(prefNombreInput?.value || '').trim()) {
+        prefNombreInput?.focus();
+      }
+      return;
+    }
+
+    // Paso 2 → Validar datos y abrir WhatsApp
     const nombreVal = (prefNombreInput?.value || '').trim();
     const ciudadVal = (prefCiudadInput?.value || '').trim();
 
@@ -935,7 +971,6 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
       if (!ciudadVal) highlightField(prefCiudadInput);
       cartErrorEl?.classList.remove('hidden');
       const firstMissing = !nombreVal ? prefNombreInput : prefCiudadInput;
-      firstMissing?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       firstMissing?.focus();
       return;
     }
@@ -946,9 +981,14 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
     window.open(url, '_blank', 'noopener,noreferrer');
   });
 
+  cartBackBtn?.addEventListener('click', () => {
+    setCartStep('items');
+  });
+
   clearCartBtn?.addEventListener('click', () => {
     if (cart.length === 0) return;
     cart = [];
+    cartStep = 'items';
     saveCart();
     renderCart();
   });
@@ -963,9 +1003,10 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
     }
 
     const isEmpty = cart.length === 0;
+    if (isEmpty) cartStep = 'items';
     cartEmpty?.classList.toggle('hidden', !isEmpty);
-    cartBody?.classList.toggle('hidden', isEmpty);
     cartFooter?.classList.toggle('hidden', isEmpty);
+    setCartStep(cartStep);
 
     if (cartTotalEl) cartTotalEl.textContent = formatPrecio(totalPrice);
 
@@ -1040,6 +1081,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
   };
 
   const openCartModal = () => {
+    cartStep = 'items';
     renderCart();
     cartModal?.classList.remove('hidden');
     cartModal?.classList.add('flex');
@@ -1047,6 +1089,7 @@ const filterPills = ['Todo', 'Lo nuevo', ...categorias];
   };
 
   const closeCartModal = () => {
+    cartStep = 'items';
     cartModal?.classList.add('hidden');
     cartModal?.classList.remove('flex');
     document.body.style.overflow = '';
