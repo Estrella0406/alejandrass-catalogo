@@ -14,70 +14,95 @@ const waDirectHref = buildGeneralWhatsAppUrl();
 >
   <Navbar />
 
-  <main class="flex-1 w-full max-w-2xl mx-auto px-4 md:px-8 pt-10 md:pt-14 pb-16 flex flex-col items-center">
-    <!-- Encabezado editorial -->
-    <div class="w-full text-center mb-8">
-      <div class="flex items-center gap-4 mb-4">
-        <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
-        <p class="font-display text-xs tracking-[0.26em] text-white/90 light:text-[#1A0B12]/80 uppercase">
-          TARJETA DE FIDELIDAD
-        </p>
-        <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 md:px-8 pt-10 md:pt-14 pb-16 flex flex-col items-center">
+    <!-- Contenedor adaptable: centrado al inicio; en PC pasa a 2 columnas (formulario izquierda / tarjeta derecha) al mostrar la tarjeta -->
+    <div
+      data-loyalty-layout
+      class="w-full max-w-lg mx-auto flex flex-col items-center gap-8 transition-all"
+    >
+      <!-- Columna izquierda: Encabezado + Buscador + Nota -->
+      <div
+        data-loyalty-left
+        class="w-full flex flex-col items-center text-center"
+      >
+        <div class="w-full mb-7">
+          <div class="flex items-center gap-4 mb-4">
+            <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
+            <p class="font-display text-xs tracking-[0.26em] text-white/90 light:text-[#1A0B12]/80 uppercase">
+              TARJETA DE FIDELIDAD
+            </p>
+            <span class="flex-1 h-px bg-white/18 light:bg-[#8C3D63]/35" aria-hidden="true" />
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-4xl text-[#FAF2F6] light:text-[#1A0B12] leading-tight">
+            Consulta tus sellos
+          </h1>
+          <p class="mt-2 text-xs sm:text-sm text-[#B8AEB3] light:text-[#5B4852] max-w-md mx-auto leading-relaxed">
+            Ingresa tu código único para ver tu progreso en tiempo real y los descuentos disponibles en tu pase VIP.
+          </p>
+        </div>
+
+        <!-- Buscador minimalista de código (input cómodo h-12 en móvil y PC) -->
+        <form
+          data-loyalty-form
+          class="w-full max-w-md flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-5"
+          novalidate
+        >
+          <label for="loyalty-code-input" class="sr-only">Código único de tarjeta</label>
+          <input
+            id="loyalty-code-input"
+            data-loyalty-input
+            type="text"
+            maxlength="24"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Ej: ALE-849"
+            class="w-full sm:flex-1 h-12 min-h-[48px] px-5 py-3 rounded-full bg-black/40 light:bg-white border border-white/15 light:border-[#8C3D63]/35 text-sm font-mono uppercase tracking-[0.16em] text-[#FAF2F6] light:text-[#1A0B12] placeholder:normal-case placeholder:tracking-normal placeholder:font-sans placeholder:text-white/35 light:placeholder:text-[#6B5862]/65 focus:outline-none focus:border-[#C86B8B] light:focus:border-[#8C3D63] transition-colors text-center sm:text-left"
+          />
+          <button
+            type="submit"
+            data-loyalty-submit
+            class="w-full sm:w-auto h-12 min-h-[48px] px-6 rounded-full bg-[#9E4263] hover:bg-[#B24E72] text-white text-xs sm:text-sm font-medium tracking-wider uppercase transition-colors active:scale-[0.98] cursor-pointer shrink-0 disabled:opacity-55 disabled:cursor-not-allowed"
+          >
+            Consultar
+          </button>
+        </form>
+
+        <!-- Aviso de error o carga -->
+        <p
+          data-loyalty-status
+          role="status"
+          aria-live="polite"
+          class="hidden w-full max-w-md text-center text-xs px-4 py-2.5 rounded-2xl border mb-4"
+        />
+
+        <!-- Nota discreta para PC debajo del buscador -->
+        <div class="hidden lg:block mt-6 pt-5 border-t border-white/10 light:border-[#8C3D63]/20 text-center w-full max-w-md">
+          <p class="text-xs text-[#B8AEB3] light:text-[#5B4852] leading-relaxed">
+            ¿Aún no tienes tu código de fidelidad? Con tu primera compra de 25$ o más te asignamos uno. ¿Què esperas? No te lo puedes perder Uwu
+          </p>
+          <a
+            href={waDirectHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-2 inline-block font-serif italic text-base text-[#C86B8B] light:text-[#8C3D63] hover:underline"
+          >
+            Escríbenos por WhatsApp →
+          </a>
+        </div>
       </div>
 
-      <h1 class="font-serif text-3xl sm:text-4xl text-[#FAF2F6] light:text-[#1A0B12] leading-tight">
-        Consulta tus sellos
-      </h1>
-      <p class="mt-2 text-xs sm:text-sm text-[#B8AEB3] light:text-[#5B4852] max-w-md mx-auto leading-relaxed">
-        Ingresa tu código único para ver tu progreso en tiempo real y los descuentos disponibles en tu pase VIP.
-      </p>
-    </div>
-
-    <!-- Buscador minimalista de código -->
-    <form
-      data-loyalty-form
-      class="w-full max-w-md flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 mb-6"
-      novalidate
-    >
-      <label for="loyalty-code-input" class="sr-only">Código único de tarjeta</label>
-      <input
-        id="loyalty-code-input"
-        data-loyalty-input
-        type="text"
-        maxlength="24"
-        autocomplete="off"
-        spellcheck="false"
-        placeholder="Ej: ALE-849"
-        class="flex-1 h-12 px-4 rounded-full bg-black/40 light:bg-white border border-white/15 light:border-[#8C3D63]/35 text-sm font-mono uppercase tracking-[0.16em] text-[#FAF2F6] light:text-[#1A0B12] placeholder:normal-case placeholder:tracking-normal placeholder:font-sans placeholder:text-white/35 light:placeholder:text-[#6B5862]/65 focus:outline-none focus:border-[#C86B8B] light:focus:border-[#8C3D63] transition-colors text-center sm:text-left"
-      />
-      <button
-        type="submit"
-        data-loyalty-submit
-        class="h-12 px-6 rounded-full bg-[#9E4263] hover:bg-[#B24E72] text-white text-xs sm:text-sm font-medium tracking-wider uppercase transition-colors active:scale-[0.98] cursor-pointer shrink-0 disabled:opacity-55 disabled:cursor-not-allowed"
+      <!-- Columna derecha: Tarjeta VIP (oculta hasta validar un código) -->
+      <section
+        data-loyalty-result
+        aria-label="Tu tarjeta virtual de fidelidad"
+        class="hidden w-full max-w-lg flex-col items-center gap-5"
       >
-        Consultar
-      </button>
-    </form>
-
-    <!-- Aviso de error o carga -->
-    <p
-      data-loyalty-status
-      role="status"
-      aria-live="polite"
-      class="hidden w-full max-w-md text-center text-xs px-4 py-2.5 rounded-2xl border mb-6"
-    />
-
-    <!-- Contenedor de la Tarjeta VIP (oculto hasta validar un código) -->
-    <section
-      data-loyalty-result
-      aria-label="Tu tarjeta virtual de fidelidad"
-      class="hidden w-full max-w-lg flex-col items-center gap-5"
-    >
-      <!-- Pase VIP gótico-editorial -->
-      <div
-        data-loyalty-card
-        class="relative w-full rounded-3xl overflow-hidden bg-gradient-to-br from-[#1F0C16] via-[#13080E] to-[#0B0408] border border-[#C86B8B]/35 shadow-[0_24px_60px_rgba(0,0,0,0.65)] p-5 sm:p-7 text-[#FAF2F6]"
-      >
+        <!-- Pase VIP gótico-editorial (sin sombreado negro en móvil ni en modo claro) -->
+        <div
+          data-loyalty-card
+          class="relative w-full rounded-3xl overflow-hidden bg-gradient-to-br from-[#1F0C16] via-[#13080E] to-[#0B0408] border border-[#C86B8B]/35 shadow-none lg:shadow-[0_18px_45px_rgba(0,0,0,0.35)] light:shadow-none p-5 sm:p-7 text-[#FAF2F6]"
+        >
         <!-- Marco interior ornamental fino -->
         <div
           class="pointer-events-none absolute inset-2.5 rounded-[20px] border border-white/10"
@@ -204,12 +229,13 @@ const waDirectHref = buildGeneralWhatsAppUrl();
           Solo los sellos y descuentos registrados en nuestro sistema oficial tienen validez al momento de tu compra.
         </p>
       </div>
-    </section>
+      </section>
+    </div>
 
-    <!-- Nota discreta para quienes aún no tienen código -->
-    <div class="mt-10 pt-6 border-t border-white/10 light:border-[#8C3D63]/20 text-center max-w-md">
+    <!-- Nota discreta para quienes aún no tienen código (móvil) -->
+    <div class="lg:hidden mt-10 pt-6 border-t border-white/10 light:border-[#8C3D63]/20 text-center max-w-md">
       <p class="text-xs text-[#B8AEB3] light:text-[#5B4852] leading-relaxed">
-        ¿Aún no tienes tu código de fidelidad? Con tu primera compra te asignamos uno.
+        ¿Aún no tienes tu código de fidelidad? Con tu primera compra de 25$ o más te asignamos uno. ¿Què esperas? No te lo puedes perder Uwu
       </p>
       <a
         href={waDirectHref}
@@ -234,11 +260,26 @@ const waDirectHref = buildGeneralWhatsAppUrl();
     premio10Canjeado: boolean;
   }
 
+  const layoutWrap = document.querySelector<HTMLElement>('[data-loyalty-layout]');
   const form = document.querySelector<HTMLFormElement>('[data-loyalty-form]');
   const codeInput = document.querySelector<HTMLInputElement>('[data-loyalty-input]');
   const submitBtn = document.querySelector<HTMLButtonElement>('[data-loyalty-submit]');
   const statusEl = document.querySelector<HTMLElement>('[data-loyalty-status]');
   const resultSection = document.querySelector<HTMLElement>('[data-loyalty-result]');
+
+  const setDesktopSplit = (hasCard: boolean) => {
+    if (!layoutWrap) return;
+    layoutWrap.classList.toggle('max-w-lg', !hasCard);
+    layoutWrap.classList.toggle('flex', !hasCard);
+    layoutWrap.classList.toggle('flex-col', !hasCard);
+    layoutWrap.classList.toggle('max-w-5xl', hasCard);
+    layoutWrap.classList.toggle('grid', hasCard);
+    layoutWrap.classList.toggle('grid-cols-1', hasCard);
+    layoutWrap.classList.toggle('lg:grid-cols-[minmax(0,420px)_minmax(0,520px)]', hasCard);
+    layoutWrap.classList.toggle('lg:items-center', hasCard);
+    layoutWrap.classList.toggle('lg:justify-center', hasCard);
+    layoutWrap.classList.toggle('lg:gap-12', hasCard);
+  };
 
   const clienteEl = document.querySelector<HTMLElement>('[data-card-cliente]');
   const codigoEl = document.querySelector<HTMLElement>('[data-card-codigo]');
@@ -352,6 +393,7 @@ const waDirectHref = buildGeneralWhatsAppUrl();
         cell.appendChild(numSpan);
 
         if (isMilestone) {
+          cell.classList.add('pt-3.5');
           const rewardLabel = document.createElement('span');
           rewardLabel.className = `font-display text-[11px] sm:text-xs tracking-wider leading-none ${
             isRedeemed
@@ -400,6 +442,7 @@ const waDirectHref = buildGeneralWhatsAppUrl();
       }
     }
 
+    setDesktopSplit(true);
     resultSection?.classList.remove('hidden');
     resultSection?.classList.add('flex');
   };
@@ -409,6 +452,7 @@ const waDirectHref = buildGeneralWhatsAppUrl();
     if (codeInput) codeInput.value = clean;
 
     if (clean.length < 3) {
+      setDesktopSplit(false);
       resultSection?.classList.add('hidden');
       resultSection?.classList.remove('flex');
       setStatus('Ingresa un código válido (ej: ALE-849).', 'error');
@@ -428,6 +472,7 @@ const waDirectHref = buildGeneralWhatsAppUrl();
       const data = await res.json().catch(() => ({ ok: false, error: 'Error inesperado.' }));
 
       if (!res.ok || !data.ok || !data.tarjeta) {
+        setDesktopSplit(false);
         resultSection?.classList.add('hidden');
         resultSection?.classList.remove('flex');
         setStatus(data.error || 'No se encontró la tarjeta.', 'error');
